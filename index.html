@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusTrade — THE Campus Drop | Buy · Sell · Trade</title>
+<meta name="description" content="CampusTrade is the Gen-Z campus marketplace — verified deals, QR escrow, geofence safety. New drops daily. Buy sell trade within your campus.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+/* ── RESET & CORE ───────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Campus Drop Palette */
+  --cream:#fdf8f0;
+  --cream2:#f5efe3;
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --pink:#ff00aa;
+  --pink-dark:#cc0088;
+  --pink-light:rgba(255,0,170,.1);
+  --blue-electric:#5500ff;
+  --blue-light:rgba(85,0,255,.08);
+  --yellow:#ffee00;
+  --neon-green:#00ff88;
+  /* Legacy compatibility */
+  --bg:var(--cream);
+  --bg2:var(--white);
+  --bg3:#f0e8dc;
+  --bg4:#e8ddd0;
+  --surface:var(--white);
+  --surface2:#faf6f0;
+  --border:#ddd4c4;
+  --border2:#c8bfb0;
+  --primary:var(--blue-electric);
+  --primary-dark:#4400cc;
+  --primary-light:var(--blue-light);
+  --primary-glow:rgba(85,0,255,.2);
+  --secondary:var(--pink);
+  --secondary-light:var(--pink-light);
+  --green:#059669;
+  --green-light:#d1fae5;
+  --amber:#d97706;
+  --amber-light:#fef3c7;
+  --red:#dc2626;
+  --red-light:#fee2e2;
+  --text:var(--black);
+  --text2:#4a4035;
+  --text3:#8a7d6e;
+  --text4:#c0b8ac;
+  --r:12px;--r2:8px;--r3:6px;--r-lg:20px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+  --shadow2:0 4px 20px rgba(0,0,0,.12);
+  --shadow3:0 20px 60px rgba(85,0,255,.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--cream);color:var(--black);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--pink);border-radius:2px}
+
+/* ── UTILITIES ── */
+.hidden{display:none!important}
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.gap-4{gap:4px}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}.gap-24{gap:24px}
+.w-full{width:100%}.text-center{text-align:center}
+.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}.mb-24{margin-bottom:24px}.mb-32{margin-bottom:32px}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}
+.text-sm{font-size:13px}.text-xs{font-size:11px}
+.text-muted{color:var(--text2)}.text-primary{color:var(--primary)}.text-green{color:var(--green)}.text-red{color:var(--red)}.text-amber{color:var(--amber)}
+.font-bold{font-weight:700}.font-semibold{font-weight:600}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:100px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .18s ease;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;letter-spacing:.02em;text-transform:uppercase}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn-primary{background:var(--black);color:var(--white);box-shadow:4px 4px 0 var(--pink)}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink)}
+.btn-pink{background:var(--pink);color:var(--white);box-shadow:4px 4px 0 var(--black)}
+.btn-pink:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black);background:var(--pink-dark)}
+.btn-secondary{background:var(--blue-electric);color:var(--white);box-shadow:4px 4px 0 var(--black)}
+.btn-secondary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black)}
+.btn-outline{background:transparent;color:var(--black);border:2px solid var(--black);box-shadow:3px 3px 0 var(--black)}
+.btn-outline:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black);background:var(--yellow)}
+.btn-ghost{background:transparent;color:var(--text2);border:none}
+.btn-ghost:hover{color:var(--black);background:var(--bg3)}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#047857;transform:translateY(-1px)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-sm{padding:7px 16px;font-size:12px;gap:5px}
+.btn-lg{padding:16px 36px;font-size:16px}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:10px;flex-shrink:0}
+.btn-icon-round{width:40px;height:40px;padding:0;border-radius:50%;flex-shrink:0}
+
+/* ── INPUTS ── */
+.input-group{margin-bottom:16px}
+.input-group label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:.8px;text-transform:uppercase}
+.input{width:100%;padding:12px 16px;background:var(--white);border:2px solid var(--black);border-radius:12px;color:var(--black);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;transition:border-color .15s,box-shadow .15s;outline:none;box-shadow:3px 3px 0 var(--black)}
+.input:focus{border-color:var(--pink);box-shadow:3px 3px 0 var(--pink)}
+.input::placeholder{color:var(--text3);font-weight:400}
+.input-icon-wrap{position:relative}
+.input-icon-wrap .input{padding-left:42px}
+.input-icon-wrap .in-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+.input-icon-wrap .toggle-pass{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;cursor:pointer;background:none;border:none;padding:2px}
+.input-icon-wrap .toggle-pass:hover{color:var(--pink)}
+select.input{cursor:pointer}
+select.input option{background:#fff;color:var(--black)}
+textarea.input{resize:vertical;min-height:90px;line-height:1.6}
+.input-error{border-color:var(--red)!important;box-shadow:3px 3px 0 var(--red)!important}
+.field-error{font-size:11px;color:var(--red);margin-top:4px;display:none;font-weight:600}
+.field-error.show{display:block}
+
+/* Password strength */
+.pw-strength{margin-top:8px}
+.pw-bar{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.pw-fill{height:100%;border-radius:3px;transition:width .3s,background .3s;width:0}
+.pw-label{font-size:11px;color:var(--text3);font-weight:600}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:2px solid var(--black);border-radius:16px;padding:20px;box-shadow:4px 4px 0 var(--black)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black)}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.badge-blue{background:var(--blue-electric);color:#fff}
+.badge-green{background:var(--green);color:#fff}
+.badge-amber{background:var(--amber);color:#fff}
+.badge-red{background:var(--red);color:#fff}
+.badge-purple{background:var(--pink);color:#fff}
+.badge-gray{background:var(--bg3);color:var(--text2)}
+
+/* ── TOAST ── */
+#toastWrap{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:13px 18px;background:var(--black);border:2px solid var(--black);border-radius:14px;box-shadow:4px 4px 0 var(--pink);font-size:13px;font-weight:600;min-width:260px;max-width:340px;pointer-events:all;animation:toastIn .3s ease;color:var(--white);font-family:'Space Grotesk',sans-serif}
+.toast.success{border-left:4px solid var(--neon-green)}
+.toast.error{border-left:4px solid var(--red)}
+.toast.info{border-left:4px solid var(--blue-electric)}
+.toast.warning{border-left:4px solid var(--yellow)}
+.toast .t-icon{font-size:15px;flex-shrink:0}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(30px)}}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex;animation:overlayIn .2s ease}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border:2px solid var(--black);border-radius:20px;padding:32px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:modalIn .25s ease;box-shadow:6px 6px 0 var(--black)}
+.modal-sm{max-width:420px}
+.modal-md{max-width:520px}
+.modal-lg{max-width:680px}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--black);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--white);font-size:13px;transition:all .15s}
+.modal-close:hover{background:var(--pink)}
+.modal h2{font-size:20px;font-weight:800;margin-bottom:4px;color:var(--black);font-family:'Space Grotesk',sans-serif;letter-spacing:-.3px}
+.modal .subtitle{font-size:13px;color:var(--text2);margin-bottom:22px;line-height:1.5;font-weight:500}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none}
+.page.active{display:block}
+#pg-auth.active{display:flex!important}
+#pg-cf.active{display:flex!important}
+#pg-login.active{display:flex!important}
+
+/* ══════════════════════════════════════════
+   HOME PAGE — Campus Drop Style
+══════════════════════════════════════════ */
+#pg-home{min-height:100vh;background:var(--cream);overflow-x:hidden}
+
+/* ── TOP NAV ── */
+.home-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+  position:sticky;top:0;z-index:200;
+  background:rgba(253,248,240,.95);backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--black)
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;color:var(--black);text-decoration:none;letter-spacing:-.5px}
+.logo-icon{width:36px;height:36px;background:var(--black);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-link{padding:8px 16px;border-radius:100px;font-size:14px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .15s;background:none;border:none;font-family:'Space Grotesk',sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.nav-link:hover{color:var(--black);background:var(--pink-light)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+
+/* ── TICKER/MARQUEE BAND ── */
+.ticker-band{
+  background:var(--pink);
+  padding:12px 0;
+  overflow:hidden;
+  border-top:2px solid var(--black);
+  border-bottom:2px solid var(--black);
+  position:relative
+}
+.ticker-inner{display:flex;white-space:nowrap;animation:tickerScroll 20s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:0 32px;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;
+  color:var(--white);letter-spacing:.8px;text-transform:uppercase
+}
+.ticker-dot{font-size:18px}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO SECTION ── */
+.hero-section{
+  min-height:85vh;display:flex;flex-direction:column;
+  padding:60px 40px 40px;
+  align-items:center;text-align:center;
+  position:relative;overflow:hidden;
+  background:var(--cream)
+}
+.hero-bg-image{
+  position:absolute;right:0;top:0;width:55%;height:100%;
+  object-fit:cover;opacity:.18;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left, rgba(0,0,0,.9) 0%, transparent 70%);
+  mask-image:linear-gradient(to left, rgba(0,0,0,.9) 0%, transparent 70%)
+}
+.hero-pill-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--black);color:var(--white);
+  padding:7px 18px;border-radius:100px;
+  font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:24px;width:fit-content;
+  border:2px solid var(--black)
+}
+.hero-h1-line1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,10vw,130px);
+  line-height:.95;letter-spacing:-1px;
+  color:var(--black);
+  margin-bottom:4px
+}
+.hero-h1-line2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,9vw,120px);
+  line-height:.95;letter-spacing:-1px;
+  color:var(--pink);
+  margin-bottom:24px;
+  -webkit-text-stroke:2px var(--pink)
+}
+.hero-sub{
+  font-size:17px;color:var(--text2);max-width:500px;line-height:1.7;
+  margin-bottom:40px;font-weight:500
+}
+.hero-search-row{
+  display:flex;gap:0;max-width:620px;width:100%;
+  border:3px solid var(--black);border-radius:100px;
+  overflow:hidden;background:var(--white);
+  box-shadow:5px 5px 0 var(--black);
+  margin:0 auto
+}
+.hero-search-row input{
+  flex:1;border:none;outline:none;padding:16px 24px;
+  font-size:16px;font-family:'Space Grotesk',sans-serif;
+  font-weight:500;background:transparent;color:var(--black)
+}
+.hero-search-row input::placeholder{color:var(--text3)}
+.hero-search-ico{display:flex;align-items:center;padding:0 20px;color:var(--text3);font-size:18px}
+.hero-go-btn{
+  background:var(--pink);color:var(--white);border:none;
+  padding:0 32px;font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;
+  letter-spacing:.5px;text-transform:uppercase;
+  transition:background .15s;border-left:3px solid var(--black)
+}
+.hero-go-btn:hover{background:var(--pink-dark)}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center;position:relative;z-index:2}
+
+/* ── STATS TICKER ── */
+.stats-banner{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:2px solid var(--black);border-bottom:2px solid var(--black);
+  background:var(--yellow)
+}
+.stat-item{
+  padding:24px 20px;text-align:center;
+  border-right:2px solid var(--black)
+}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--black);line-height:1}
+.stat-lbl{font-size:12px;font-weight:700;color:var(--black);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+
+/* ── CATEGORY FILTER PILLS ── */
+.category-section{padding:48px 40px;background:var(--cream)}
+.section-eyebrow{font-size:11px;font-weight:800;color:var(--pink);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--black);line-height:1;margin-bottom:8px}
+.section-count{font-size:15px;font-weight:700;color:var(--text2);margin-bottom:28px}
+.cat-pills{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.cat-pill{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 20px;
+  border:2px solid var(--black);border-radius:100px;
+  background:var(--white);color:var(--black);
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.3px;
+  box-shadow:3px 3px 0 var(--black)
+}
+.cat-pill:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black);background:var(--yellow)}
+.cat-pill.active{background:var(--black);color:var(--white);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink)}
+.cat-pill .count{font-size:11px;opacity:.7;font-weight:600}
+
+/* ── DROP GRID (Home listings preview) ── */
+.drop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.drop-card{
+  border:2px solid var(--black);border-radius:16px;
+  overflow:hidden;background:var(--white);
+  transition:all .2s;cursor:pointer;
+  box-shadow:4px 4px 0 var(--black)
+}
+.drop-card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--pink)}
+.drop-card-img{
+  height:220px;background:var(--cream2);
+  background-size:cover;background-position:center;
+  display:flex;align-items:center;justify-content:center;
+  font-size:72px;position:relative;overflow:hidden;
+  border-bottom:2px solid var(--black)
+}
+.drop-card-img .cat-tag{
+  position:absolute;top:12px;left:12px;
+  background:var(--black);color:var(--white);
+  font-size:10px;font-weight:800;
+  padding:4px 12px;border-radius:100px;
+  text-transform:uppercase;letter-spacing:.5px
+}
+.drop-card-img .type-tag{
+  position:absolute;top:12px;right:12px;
+  font-size:10px;font-weight:800;
+  padding:4px 12px;border-radius:100px;
+  text-transform:uppercase;letter-spacing:.5px;
+  border:2px solid var(--black)
+}
+.type-sell{background:var(--yellow);color:var(--black)}
+.type-rent{background:var(--blue-electric);color:var(--white)}
+.type-free{background:var(--neon-green);color:var(--black)}
+.drop-card-body{padding:16px}
+.drop-card-cat{font-size:10px;font-weight:800;color:var(--pink);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.drop-card-title{font-size:16px;font-weight:800;color:var(--black);margin-bottom:10px;line-height:1.3}
+.drop-card-price{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--black);line-height:1;margin-bottom:10px}
+.drop-card-price.rent{color:var(--blue-electric)}
+.drop-card-price.free{color:var(--green)}
+.drop-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1.5px solid var(--bg3)}
+.drop-card-seller{display:flex;align-items:center;gap:8px}
+.drop-av{width:24px;height:24px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:10px;font-weight:800;flex-shrink:0}
+.drop-sname{font-size:12px;font-weight:700;color:var(--text2)}
+.drop-stars{font-size:12px;color:var(--amber);font-weight:700}
+
+/* ── HOW IT WORKS ── */
+.how-section{padding:80px 40px;background:var(--black)}
+.how-section .section-eyebrow{color:var(--pink);text-align:center}
+.how-section .section-title{color:var(--white);text-align:center;margin-bottom:16px}
+.how-sub{text-align:center;color:rgba(255,255,255,.6);font-size:15px;margin-bottom:56px;font-weight:500}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.step-card{
+  background:rgba(255,255,255,.04);
+  border:2px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:28px;
+  transition:all .25s;position:relative
+}
+.step-card:hover{border-color:var(--pink);background:rgba(255,0,170,.05);transform:translateY(-4px)}
+.step-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:60px;color:rgba(255,255,255,.08);
+  position:absolute;top:16px;right:20px;line-height:1
+}
+.step-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--pink);border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;
+  margin-bottom:16px;
+  box-shadow:3px 3px 0 rgba(255,255,255,.2)
+}
+.step-card h3{font-size:16px;font-weight:800;margin-bottom:10px;color:var(--white)}
+.step-card p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.65;font-weight:400}
+.step-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── FEATURES ── */
+.feat-section{padding:80px 40px;background:var(--cream)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.feat-card{
+  background:var(--white);border:2px solid var(--black);
+  border-radius:16px;padding:26px;
+  transition:all .2s;
+  box-shadow:4px 4px 0 var(--black)
+}
+.feat-card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--pink);border-color:var(--pink)}
+.feat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;border:2px solid var(--black)}
+.feat-card h3{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--black)}
+.feat-card p{font-size:13px;color:var(--text2);line-height:1.6;font-weight:400}
+
+/* ── WHY CAMPUS ── */
+.why-section{
+  padding:80px 40px;
+  background:var(--blue-electric);
+  position:relative;overflow:hidden
+}
+.why-section::before{
+  content:'CAMPUS ONLY';
+  font-family:'Bebas Neue',sans-serif;font-size:180px;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  color:rgba(255,255,255,.04);white-space:nowrap;pointer-events:none;
+  letter-spacing:-5px
+}
+.why-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.why-section .section-eyebrow{color:rgba(255,255,255,.6);text-align:center;margin-bottom:12px}
+.why-section .section-title{color:var(--white);text-align:center;font-size:64px;margin-bottom:16px}
+.why-sub{color:rgba(255,255,255,.7);font-size:17px;line-height:1.7;margin-bottom:48px;font-weight:400}
+.why-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.why-tag{
+  padding:10px 22px;border-radius:100px;
+  border:2px solid rgba(255,255,255,.3);
+  font-size:13px;font-weight:700;color:var(--white);
+  text-transform:uppercase;letter-spacing:.5px;
+  background:rgba(255,255,255,.08)
+}
+
+/* ── FOOTER CTA ── */
+.footer-cta-wrap{
+  background:var(--yellow);
+  padding:80px 40px;text-align:center;
+  border-top:3px solid var(--black);
+  position:relative;overflow:hidden
+}
+.footer-cta-wrap::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:240px;height:240px;
+  border-radius:50%;background:rgba(0,0,0,.04)
+}
+.footer-cta-wrap h2{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--black);margin-bottom:12px;line-height:1;letter-spacing:-1px}
+.footer-cta-wrap p{font-size:16px;color:var(--black);margin-bottom:36px;font-weight:600;opacity:.7}
+.footer-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+.home-footer{background:var(--black);color:var(--white)}
+.footer-main{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:start;padding:60px 40px;max-width:1200px;margin:0 auto}
+.footer-brand .logo{color:var(--white)}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.45);margin-top:12px;line-height:1.7;max-width:300px;font-weight:400}
+.footer-links{display:flex;gap:48px}
+.footer-col h4{font-size:11px;font-weight:800;color:var(--pink);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:10px;transition:color .15s;cursor:pointer;font-weight:500}
+.footer-col a:hover{color:var(--white)}
+.footer-bar{border-top:1px solid rgba(255,255,255,.08);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.3);font-weight:500}
+.footer-bar-links{display:flex;gap:20px}
+.footer-bar-links a{color:rgba(255,255,255,.3);text-decoration:none;cursor:pointer;transition:color .15s}
+.footer-bar-links a:hover{color:rgba(255,255,255,.6)}
+
+/* social */
+.social-row{display:flex;gap:10px;margin-top:20px}
+.soc-btn{width:36px;height:36px;border:2px solid rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;color:rgba(255,255,255,.5);font-size:14px}
+.soc-btn:hover{border-color:var(--pink);color:var(--pink)}
+
+/* ══════════════════════════════════════════
+   CLOUDFLARE / VERIFY PAGE
+══════════════════════════════════════════ */
+#pg-cf{min-height:100vh;align-items:center;justify-content:center;padding:40px 20px;background:var(--cream);position:relative}
+.cf-bg-circle{position:absolute;border-radius:50%;background:var(--pink-light);filter:blur(80px);pointer-events:none}
+.cf-wrap{position:relative;z-index:2;width:100%;max-width:420px}
+.cf-back{display:inline-flex;align-items:center;gap:7px;color:var(--text2);font-size:13px;cursor:pointer;margin-bottom:20px;padding:8px 0;transition:color .15s;font-weight:700;background:none;border:none;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.cf-back:hover{color:var(--pink)}
+.cf-box{background:var(--white);border:2px solid var(--black);border-radius:20px;padding:40px;box-shadow:6px 6px 0 var(--black);text-align:center}
+.cf-shield{width:72px;height:72px;background:var(--black);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;color:var(--white)}
+.cf-box h2{font-size:24px;font-weight:800;margin-bottom:8px;color:var(--black);font-family:'Space Grotesk',sans-serif}
+.cf-box .cf-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:24px;font-weight:500}
+.cf-verify-box{display:flex;align-items:center;gap:14px;background:var(--cream);border:2px solid var(--black);border-radius:12px;padding:16px 18px;cursor:pointer;transition:all .2s;text-align:left;user-select:none;box-shadow:3px 3px 0 var(--black)}
+.cf-verify-box:hover{border-color:var(--pink);background:var(--pink-light);box-shadow:3px 3px 0 var(--pink)}
+.cf-cb{width:26px;height:26px;border:2px solid var(--border2);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s;background:var(--white)}
+.cf-cb.spin{border-color:var(--amber);border-top-color:transparent;animation:cfSpin .6s linear infinite}
+.cf-cb.ok{background:var(--neon-green);border-color:var(--neon-green)}
+@keyframes cfSpin{to{transform:rotate(360deg)}}
+.cf-txt h4{font-size:14px;font-weight:700;color:var(--black);margin-bottom:2px}
+.cf-txt p{font-size:11px;color:var(--text2);font-weight:500}
+.cf-brand-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10px;color:var(--text3);margin-top:10px;font-weight:600}
+.cf-disclaimer{font-size:10px;color:var(--text3);margin-top:14px;line-height:1.5}
+
+/* ══════════════════════════════════════════
+   AUTH PAGE (signup)
+══════════════════════════════════════════ */
+#pg-auth{min-height:100vh;align-items:center;justify-content:center;padding:40px 20px;background:var(--cream);position:relative}
+.auth-wrap{position:relative;z-index:2;width:100%;max-width:460px}
+.auth-back{display:inline-flex;align-items:center;gap:7px;color:var(--text2);font-size:13px;cursor:pointer;margin-bottom:20px;padding:8px 0;transition:color .15s;font-weight:700;background:none;border:none;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.auth-back:hover{color:var(--pink)}
+.auth-card{background:var(--white);border:2px solid var(--black);border-radius:20px;padding:40px;box-shadow:6px 6px 0 var(--black)}
+
+.auth-tab-row{display:flex;background:var(--cream);border:2px solid var(--black);border-radius:100px;padding:4px;margin-bottom:26px;gap:3px}
+.auth-tab{flex:1;padding:10px;text-align:center;border-radius:100px;cursor:pointer;font-size:13px;font-weight:800;color:var(--text2);transition:all .2s;background:transparent;border:none;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.auth-tab.active{background:var(--black);color:var(--white)}
+
+.auth-form-pane{display:none}
+.auth-form-pane.active{display:block}
+
+/* OTP */
+.otp-row{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.otp-box{width:50px;height:58px;text-align:center;font-size:24px;font-weight:800;background:var(--cream);border:2px solid var(--black);border-radius:12px;color:var(--black);font-family:'Space Grotesk',sans-serif;transition:border-color .15s;outline:none;box-shadow:3px 3px 0 var(--black)}
+.otp-box:focus{border-color:var(--pink);box-shadow:3px 3px 0 var(--pink)}
+.otp-hint{text-align:center;font-size:12px;color:var(--text3);margin-bottom:20px;font-weight:600}
+
+/* ══════════════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════════════ */
+#pg-login{min-height:100vh;display:none;align-items:stretch;background:var(--white)}
+#pg-login.active{display:flex!important}
+.login-left{
+  flex:1;background:var(--black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px 50px;position:relative;overflow:hidden
+}
+.login-left::before{
+  content:'CAMPUS\ADROP';
+  font-family:'Bebas Neue',sans-serif;font-size:160px;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  color:rgba(255,255,255,.03);white-space:pre;text-align:center;pointer-events:none
+}
+.login-left-inner{position:relative;z-index:1;max-width:380px;text-align:center}
+.login-brand-logo{font-size:58px;margin-bottom:16px}
+.login-left h1{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--white);margin-bottom:14px;line-height:1;letter-spacing:-1px}
+.login-left h1 span{color:var(--pink)}
+.login-left p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:36px;font-weight:400}
+.login-feat-list{list-style:none;text-align:left;display:flex;flex-direction:column;gap:12px}
+.login-feat-list li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.7);font-weight:500}
+.login-feat-list li .li-icon{width:34px;height:34px;background:rgba(255,0,170,.15);border:2px solid rgba(255,0,170,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:var(--pink)}
+.login-right{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;background:var(--cream)}
+.login-box{background:var(--white);border:2px solid var(--black);border-radius:20px;padding:40px;width:100%;max-width:420px;box-shadow:6px 6px 0 var(--black)}
+.login-logo-row{display:flex;justify-content:center;margin-bottom:28px}
+.login-box h2{font-size:24px;font-weight:800;color:var(--black);margin-bottom:6px}
+.login-box .login-sub{font-size:13px;color:var(--text2);margin-bottom:24px;font-weight:500}
+
+.login-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:13px}
+.checkbox-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+.checkbox-wrap input{width:16px;height:16px;accent-color:var(--pink);cursor:pointer}
+.checkbox-wrap span{color:var(--text2);font-weight:600}
+.forgot-link{color:var(--pink);cursor:pointer;font-weight:700;transition:opacity .15s;background:none;border:none;font-family:'Space Grotesk',sans-serif;font-size:13px;text-decoration:underline}
+.forgot-link:hover{opacity:.75}
+
+.demo-row{display:flex;flex-direction:column;gap:8px}
+.demo-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream);border:2px solid var(--black);border-radius:12px;cursor:pointer;transition:all .15s;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--black);text-align:left;box-shadow:3px 3px 0 var(--black)}
+.demo-btn:hover{border-color:var(--pink);background:var(--pink-light);box-shadow:3px 3px 0 var(--pink);transform:translate(-1px,-1px)}
+.demo-av{width:30px;height:30px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--white);flex-shrink:0}
+
+.security-badge{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--text3);margin-top:16px;font-weight:600}
+
+/* ══════════════════════════════════════════
+   MAIN APP
+══════════════════════════════════════════ */
+#pg-app{display:none;flex-direction:column;min-height:100vh;background:var(--cream)}
+#pg-app.active{display:flex}
+
+/* APP NAV */
+.app-nav{
+  display:flex;align-items:center;gap:12px;
+  padding:0 24px;height:64px;
+  background:var(--black);border-bottom:2px solid var(--black);
+  position:sticky;top:0;z-index:200
+}
+.app-nav .logo{font-size:15px;color:var(--white)}
+.app-nav .logo-icon{width:30px;height:30px;font-size:14px;border-radius:8px;background:var(--pink)}
+.nav-search{flex:1;max-width:360px;position:relative;margin:0 12px}
+.nav-search input{
+  width:100%;padding:9px 14px 9px 38px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.15);
+  border-radius:100px;color:var(--white);
+  font-size:13px;font-family:'Space Grotesk',sans-serif;
+  font-weight:500;outline:none;transition:border-color .15s
+}
+.nav-search input:focus{border-color:var(--pink)}
+.nav-search input::placeholder{color:rgba(255,255,255,.35)}
+.nav-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.35);font-size:13px}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(255,255,255,.7);font-size:14px;
+  transition:all .15s;position:relative;flex-shrink:0
+}
+.nav-btn:hover{border-color:var(--pink);color:var(--pink)}
+.nav-btn .n-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--pink);border-radius:50%;font-size:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;border:2px solid var(--black)}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;cursor:pointer;flex-shrink:0;border:2px solid rgba(255,255,255,.3);transition:all .15s}
+.user-avatar:hover{border-color:var(--white)}
+
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,136,0.7)}70%{box-shadow:0 0 0 10px rgba(0,255,136,0)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0)}}
+
+/* APP BODY */
+.app-body{display:flex;flex:1;min-height:0}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--white);border-right:2px solid var(--black);
+  padding:20px 12px;display:flex;flex-direction:column
+}
+.sidebar-group{margin-bottom:24px}
+.sidebar-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--pink);padding:0 10px;margin-bottom:8px;font-weight:800
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:12px;
+  cursor:pointer;color:var(--text2);font-size:13px;
+  font-weight:700;transition:all .15s;margin-bottom:3px;
+  position:relative;text-transform:uppercase;letter-spacing:.3px
+}
+.sidebar-item:hover{background:var(--cream);color:var(--black)}
+.sidebar-item.active{background:var(--black);color:var(--white)}
+.sidebar-item.active .si-ico{color:var(--pink)}
+.si-ico{width:16px;text-align:center;font-size:13px;color:var(--text3);flex-shrink:0}
+.si-count{margin-left:auto;background:var(--pink);color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:100px}
+.sidebar-footer{margin-top:auto;padding-top:12px;border-top:2px solid var(--border)}
+
+/* MAIN */
+.main{flex:1;padding:28px 32px;overflow-y:auto;min-width:0;background:var(--cream)}
+.section{display:none}
+.section.active{display:block}
+.sec-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;gap:12px}
+.sec-header h1{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:-.5px;color:var(--black);line-height:1}
+.sec-header p{font-size:13px;color:var(--text2);margin-top:3px;font-weight:500}
+
+/* GEO BANNER */
+.geo-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;font-size:13px;margin-bottom:20px;border:2px solid;font-weight:600}
+.geo-bar.checking{background:var(--amber-light);border-color:var(--amber);color:var(--amber)}
+.geo-bar.ok{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.geo-bar.fail{background:var(--red-light);border-color:var(--red);color:var(--red)}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.stat-card{
+  background:var(--white);border:2px solid var(--black);
+  border-radius:14px;padding:18px;transition:all .2s;
+  box-shadow:3px 3px 0 var(--black)
+}
+.stat-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink);border-color:var(--pink)}
+.stat-card .sc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;border:2px solid var(--black)}
+.stat-card .sc-num{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;color:var(--black)}
+.stat-card .sc-label{font-size:11px;color:var(--text2);margin-top:4px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* WALLET CARD */
+.wallet-hero{background:var(--black);border-radius:14px;padding:24px;position:relative;overflow:hidden;border:2px solid var(--black)}
+.wallet-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--pink);opacity:.08;border-radius:50%}
+.wallet-label{font-size:11px;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;position:relative;z-index:1}
+.wallet-amount{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--white);position:relative;z-index:1}
+.wallet-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:4px;position:relative;z-index:1;font-weight:600}
+
+/* TRUST WIDGET */
+.trust-widget{background:var(--white);border:2px solid var(--black);border-radius:14px;padding:18px;box-shadow:3px 3px 0 var(--black)}
+.trust-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--black);line-height:1}
+.trust-bar-bg{height:8px;background:var(--bg3);border-radius:100px;overflow:hidden;border:1.5px solid var(--black)}
+.trust-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--red),var(--amber),var(--neon-green));transition:width 1s ease}
+.trust-markers{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* LISTING GRID */
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.listing-card{
+  background:var(--white);border:2px solid var(--black);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  transition:all .2s;display:flex;flex-direction:column;
+  box-shadow:4px 4px 0 var(--black)
+}
+.listing-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink);border-color:var(--pink)}
+.lc-img{height:160px;background:var(--cream2);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;flex-shrink:0;border-bottom:2px solid var(--black)}
+.lc-type{position:absolute;top:8px;left:8px}
+.lc-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.lc-title{font-size:13px;font-weight:800;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--black);text-transform:uppercase;letter-spacing:.2px}
+.lc-price{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:var(--black);margin-bottom:8px}
+.lc-price.rent-price{color:var(--blue-electric)}
+.lc-price.free-price{color:var(--green)}
+.lc-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.lc-seller{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;border-top:1.5px solid var(--bg3)}
+.lc-av{width:22px;height:22px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0;color:var(--white)}
+.lc-sname{font-size:11px;color:var(--text2);font-weight:700}
+.lc-stars{margin-left:auto;font-size:11px;color:var(--amber);font-weight:800}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{
+  padding:8px 18px;border-radius:100px;
+  border:2px solid var(--black);background:var(--white);
+  color:var(--black);font-size:12px;font-weight:800;
+  cursor:pointer;transition:all .15s;
+  font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.3px;
+  box-shadow:2px 2px 0 var(--black)
+}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--pink);border-color:var(--pink)}
+.chip.active{background:var(--black);color:var(--white);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
+
+/* TX LIST */
+.tx-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:2px solid var(--black);border-radius:12px;margin-bottom:10px;transition:all .15s;box-shadow:3px 3px 0 var(--black)}
+.tx-item:hover{border-color:var(--pink);box-shadow:3px 3px 0 var(--pink)}
+.tx-ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:2px solid var(--black)}
+.tx-info{flex:1;min-width:0}
+.tx-info h4{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--black);text-transform:uppercase;letter-spacing:.2px}
+.tx-info p{font-size:12px;color:var(--text2);margin-top:2px;font-weight:500}
+.tx-right{text-align:right;flex-shrink:0}
+.tx-amt{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:-.5px}
+.tx-status-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:100px;font-size:10px;font-weight:800;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+
+/* PROFILE */
+.profile-hero{background:var(--black);border:2px solid var(--black);border-radius:16px;padding:28px;display:flex;align-items:center;gap:22px;margin-bottom:22px;box-shadow:5px 5px 0 var(--pink)}
+.profile-av-big{width:76px;height:76px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;border:3px solid var(--white);flex-shrink:0}
+.profile-info h2{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);line-height:1;letter-spacing:-.5px}
+.profile-info p{font-size:13px;color:rgba(255,255,255,.6);margin-top:3px;font-weight:500}
+.profile-info .dept{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px;font-weight:500}
+
+/* RENTAL CARD */
+.rental-card{background:var(--white);border:2px solid var(--black);border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px;margin-bottom:12px;transition:all .2s;box-shadow:3px 3px 0 var(--black)}
+.rental-card:hover{border-color:var(--pink);box-shadow:3px 3px 0 var(--pink)}
+.rental-emo{width:52px;height:52px;background:var(--cream2);background-size:cover;background-position:center;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:2px solid var(--black)}
+
+/* NOTIF */
+.notif-item{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:2px solid var(--black);background:var(--white);margin-bottom:9px;cursor:pointer;transition:all .15s;box-shadow:3px 3px 0 var(--black)}
+.notif-item:hover{border-color:var(--pink);box-shadow:3px 3px 0 var(--pink)}
+.notif-item.unread{border-left:4px solid var(--pink)}
+.notif-emo{width:38px;height:38px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:2px solid var(--black)}
+.notif-body{flex:1;min-width:0}
+.notif-body h4{font-size:13px;font-weight:800;color:var(--black);text-transform:uppercase;letter-spacing:.2px}
+.notif-body p{font-size:12px;color:var(--text2);margin-top:2px;font-weight:500}
+.notif-time{font-size:11px;color:var(--text3);flex-shrink:0;margin-top:2px;font-weight:600}
+
+/* CHAT */
+.chat-msgs{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px;margin-bottom:14px}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;border:2px solid var(--black);font-weight:500}
+.msg.sent{background:var(--pink);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.recv{background:var(--cream);border-bottom-left-radius:4px;color:var(--black)}
+.msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row .input{border-radius:100px;padding:10px 16px}
+
+/* QR */
+.qr-wrap{background:var(--white);padding:16px;border-radius:14px;display:inline-flex;justify-content:center;border:2px solid var(--black);box-shadow:4px 4px 0 var(--black)}
+.qr-token{font-family:monospace;background:var(--cream);border:2px solid var(--black);padding:8px 12px;border-radius:10px;font-size:11px;color:var(--pink);word-break:break-all;margin:10px 0}
+.qr-expire{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);background:var(--red-light);padding:5px 12px;border-radius:100px;margin-bottom:14px;font-weight:700;border:2px solid var(--red)}
+
+/* STEP PROGRESS */
+.steps{display:flex;align-items:center;margin:18px 0}
+.step-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:14px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:var(--border2)}
+.step-item.done:not(:last-child)::after{background:var(--neon-green)}
+.step-item.active:not(:last-child)::after{background:var(--pink-light)}
+.step-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text3);z-index:1;transition:all .3s}
+.step-item.done .step-dot{background:var(--neon-green);border-color:var(--neon-green);color:var(--black)}
+.step-item.active .step-dot{background:var(--pink);border-color:var(--pink);color:#fff}
+.step-label{font-size:10px;color:var(--text3);margin-top:5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.step-item.done .step-label,.step-item.active .step-label{color:var(--text2)}
+
+/* STAR RATING */
+.stars-input{display:flex;gap:8px;font-size:32px;margin:10px 0}
+.stars-input span{cursor:pointer;color:var(--text4);transition:color .1s;line-height:1}
+.stars-input span.lit{color:var(--yellow)}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text2)}
+.empty-state .es-icon{font-size:52px;margin-bottom:16px;opacity:.4}
+.empty-state h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--black);margin-bottom:8px}
+.empty-state p{font-size:13px;line-height:1.6;font-weight:500}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text3);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.divider::before,.divider::after{content:'';flex:1;height:2px;background:var(--border)}
+
+/* ACTIVITY */
+.activity-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--white);border:2px solid var(--black);border-radius:12px;margin-bottom:9px;box-shadow:3px 3px 0 var(--black)}
+.activity-ico{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;border:2px solid var(--black)}
+
+/* ══════════════════════════════════════════
+   PAYMENT GATEWAY
+══════════════════════════════════════════ */
+.pgw-tabs{display:flex;background:var(--cream);border:2px solid var(--black);border-radius:100px;margin-bottom:18px;padding:3px;gap:2px}
+.pgw-tab{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:800;color:var(--text2);cursor:pointer;transition:all .18s;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:none;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.pgw-tab.active{background:var(--black);color:var(--white)}
+.pgw-pane{display:none;animation:fadeIn .2s ease}
+.pgw-pane.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.amt-display{background:var(--yellow);border:2px solid var(--black);border-radius:12px;padding:18px;text-align:center;margin-bottom:16px;box-shadow:3px 3px 0 var(--black)}
+.amt-lbl{font-size:10px;color:var(--black);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-weight:800}
+.amt-big{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--black);line-height:1}
+.upi-app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.upi-app{background:var(--white);border:2px solid var(--black);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s;box-shadow:2px 2px 0 var(--black)}
+.upi-app:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--pink);border-color:var(--pink)}
+.upi-app.sel{border-color:var(--pink);background:var(--pink-light);box-shadow:3px 3px 0 var(--pink)}
+.upi-app-emo{font-size:24px;margin-bottom:4px}
+.upi-app-name{font-size:10px;font-weight:800;color:var(--black);text-transform:uppercase;letter-spacing:.3px}
+.secure-note{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--green-light);border:2px solid var(--green);border-radius:10px;font-size:12px;color:var(--green);margin-bottom:14px;font-weight:700}
+.card-visual{background:var(--black);border-radius:14px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;border:2px solid var(--black)}
+.card-visual::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:var(--pink);opacity:.1;border-radius:50%}
+.card-num-display{font-family:monospace;font-size:18px;letter-spacing:3px;font-weight:700;color:var(--white);margin-bottom:12px;position:relative;z-index:1}
+.card-row{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.4);position:relative;z-index:1;font-weight:600}
+.net-banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.net-bank{background:var(--white);border:2px solid var(--black);border-radius:12px;padding:11px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .15s;box-shadow:2px 2px 0 var(--black)}
+.net-bank:hover{border-color:var(--pink);box-shadow:2px 2px 0 var(--pink)}
+.net-bank.sel{border-color:var(--pink);background:var(--pink-light);box-shadow:2px 2px 0 var(--pink)}
+.net-bank-icon{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+.net-bank-name{font-size:12px;font-weight:800;color:var(--black);text-transform:uppercase;letter-spacing:.3px}
+.pay-confirm-btn{background:var(--pink);color:#fff;font-weight:800;width:100%;justify-content:center;box-shadow:4px 4px 0 var(--black);border-radius:100px}
+.pay-confirm-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black);background:var(--pink-dark)}
+
+/* ── CAMERA ── */
+#camOverlay{position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:8000;display:none;flex-direction:column;align-items:center}
+#camOverlay.open{display:flex}
+.cam-hdr{width:100%;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(255,255,255,.1);flex-shrink:0}
+.cam-title-txt{font-size:14px;font-weight:800;color:var(--white);text-transform:uppercase;letter-spacing:.5px}
+.cam-body{flex:1;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;padding:14px 16px;overflow-y:auto}
+#camVideo{width:100%;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid rgba(255,255,255,.1)}
+#camCanvas{display:none}
+.cam-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0}
+.cam-shoot{width:66px;height:66px;border-radius:50%;background:var(--pink);border:3px solid var(--white);cursor:pointer;font-size:24px;color:#fff;box-shadow:0 6px 20px rgba(255,0,170,.4);transition:all .18s;display:flex;align-items:center;justify-content:center}
+.cam-shoot:hover{transform:scale(1.07)}
+.cam-side-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);cursor:pointer;font-size:17px;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:all .18s}
+.cam-side-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.cam-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;width:100%}
+.cam-thumb{width:68px;height:68px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,.1);cursor:pointer;transition:all .15s}
+.cam-thumb:hover{border-color:rgba(255,255,255,.2)}
+.cam-thumb.sel{border-color:var(--pink)}
+.cam-preview-area{width:100%;margin-top:10px;display:none}
+.cam-preview-area.show{display:block}
+#camPreview{width:100%;border-radius:12px;border:2px solid var(--pink);max-height:240px;object-fit:cover}
+.cam-action-row{display:flex;gap:8px;margin-top:10px;width:100%}
+.cam-count-badge{background:rgba(255,0,170,.15);border:2px solid rgba(255,0,170,.3);border-radius:100px;padding:3px 12px;font-size:11px;color:var(--pink);font-weight:800}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.spl-icon{width:80px;height:80px;background:var(--pink);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:20px;animation:sploP .6s cubic-bezier(.34,1.56,.64,1) both;border:3px solid rgba(255,255,255,.2)}
+@keyframes sploP{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.spl-name{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);letter-spacing:2px;animation:sploFU .5s .25s ease both}
+.spl-tag{font-size:11px;color:var(--pink);margin-top:5px;letter-spacing:3px;font-weight:800;animation:sploFU .5s .4s ease both;text-transform:uppercase}
+.spl-bar{width:140px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:32px;overflow:hidden;animation:sploFU .5s .45s ease both}
+.spl-fill{height:100%;background:var(--pink);border-radius:2px;animation:sploLoad 2s .4s ease both}
+@keyframes sploLoad{from{width:0}to{width:100%}}
+@keyframes sploFU{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .sidebar{display:none}
+  .home-nav{padding:0 20px}
+  .how-section,.feat-section,.feat-section,.category-section{padding:50px 20px}
+  .footer-main{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+  .footer-bar{padding:18px 20px;flex-direction:column;gap:10px;text-align:center}
+  .login-left{display:none}
+  .login-right{padding:30px 20px}
+  .stats-banner{grid-template-columns:repeat(2,1fr)}
+  .hero-section{padding:40px 20px}
+  .hero-h1-line1{font-size:72px}
+  .hero-h1-line2{font-size:64px}
+}
+@media(max-width:600px){
+  .listings-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-banner{grid-template-columns:repeat(2,1fr)}
+  .hero-h1-line1{font-size:56px}
+  .hero-h1-line2{font-size:50px}
+  .footer-links{flex-direction:column;gap:24px}
+}
+</style>
+</head>
+<body>
+
+<div id="toastWrap"></div>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash">
+  <div class="spl-icon">🎓</div>
+  <div class="spl-name">CAMPUSTRADE</div>
+  <div class="spl-tag">SECURE · VERIFIED · CAMPUS-ONLY</div>
+  <div class="spl-bar"><div class="spl-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="pg-home" class="page active">
+
+  <!-- TOP NAV -->
+  <nav class="home-nav">
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      CampusTrade
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="homeScrollTo('how-section')">How It Works</button>
+      <button class="nav-link" onclick="homeScrollTo('feat-section')">Features</button>
+      <button class="nav-link" onclick="homeScrollTo('contact-section')">About</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" id="hnLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <button class="btn btn-pink btn-sm" id="hnSignupBtn"><i class="fas fa-user-plus"></i> Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- TICKER BAND -->
+  <div class="ticker-band">
+    <div class="ticker-inner">
+      <!-- duplicated for seamless loop -->
+      <span class="ticker-item">NEW DROPS DAILY <span class="ticker-dot">🔥</span></span>
+      <span class="ticker-item">BUY SELL TRADE <span class="ticker-dot">💛</span></span>
+      <span class="ticker-item">CAMPUS VERIFIED <span class="ticker-dot">✅</span></span>
+      <span class="ticker-item">ESCROW SAFE <span class="ticker-dot">🔒</span></span>
+      <span class="ticker-item">QR HANDOVER <span class="ticker-dot">📱</span></span>
+      <span class="ticker-item">ZERO FRAUD <span class="ticker-dot">🛡️</span></span>
+      <span class="ticker-item">NEW DROPS DAILY <span class="ticker-dot">🔥</span></span>
+      <span class="ticker-item">BUY SELL TRADE <span class="ticker-dot">💛</span></span>
+      <span class="ticker-item">CAMPUS VERIFIED <span class="ticker-dot">✅</span></span>
+      <span class="ticker-item">ESCROW SAFE <span class="ticker-dot">🔒</span></span>
+      <span class="ticker-item">QR HANDOVER <span class="ticker-dot">📱</span></span>
+      <span class="ticker-item">ZERO FRAUD <span class="ticker-dot">🛡️</span></span>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-pill-badge">
+      <i class="fas fa-circle-dot" style="color:var(--pink)"></i> THE GEN-Z CAMPUS DROP
+    </div>
+    <div class="hero-h1-line1">YOUR CAMPUS</div>
+    <div class="hero-h1-line2">MARKETPLACE</div>
+    <p class="hero-sub">Hype deals. Real prices. Campus vibes. Buy, sell & rent with verified students — secured with QR handover & escrow. 💯</p>
+
+    <div class="hero-search-row">
+      <div class="hero-search-ico"><i class="fas fa-search"></i></div>
+      <input type="text" placeholder="Search the drop... books, laptops, gear..." id="heroSearchInput">
+      <button class="hero-go-btn" onclick="heroSearchGo()">GO</button>
+    </div>
+
+    <div class="hero-cta-row">
+      <button class="btn btn-primary btn-lg" id="heroGetStartedBtn"><i class="fas fa-rocket"></i> Start Trading</button>
+      <button class="btn btn-outline btn-lg" onclick="homeScrollTo('how-section')"><i class="fas fa-play-circle"></i> How It Works</button>
+      <span style="font-size:13px;color:var(--text2);font-weight:600;">← 100% campus verified &amp; fraud-free</span>
+    </div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <div class="stats-banner">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-lbl">Active Listings</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2.4K</div>
+      <div class="stat-lbl">Verified Students</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">ZERO</div>
+      <div class="stat-lbl">Fraud Cases</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Escrow Protected</div>
+    </div>
+  </div>
+
+  <!-- CATEGORY + LISTINGS SECTION -->
+  <section class="category-section" id="drop-section">
+    <div class="section-eyebrow">Browse the Drop</div>
+    <div class="section-title">ITEMS IN THE DROP</div>
+    <div class="section-count" id="dropCount">Loading listings...</div>
+
+    <div class="cat-pills" id="homeCatPills">
+      <button class="cat-pill active" data-cat="all" onclick="homeFilterCat(this,'all')">🏠 All Items</button>
+      <button class="cat-pill" data-cat="Books" onclick="homeFilterCat(this,'Books')">📚 Books</button>
+      <button class="cat-pill" data-cat="Electronics" onclick="homeFilterCat(this,'Electronics')">💻 Electronics</button>
+      <button class="cat-pill" data-cat="Hostel Items" onclick="homeFilterCat(this,'Hostel Items')">🛏️ Hostel</button>
+      <button class="cat-pill" data-cat="Clothes" onclick="homeFilterCat(this,'Clothes')">👕 Clothes</button>
+      <button class="cat-pill" data-cat="Sports" onclick="homeFilterCat(this,'Sports')">⚽ Sports</button>
+    </div>
+
+    <div class="drop-grid" id="homeDropGrid"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how-section">
+    <div class="section-eyebrow">How It Works</div>
+    <div class="section-title">FROM SIGNUP TO FIRST TRADE</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--pink);text-align:center;margin-bottom:8px;letter-spacing:1px">IN 5 MINUTES FLAT ⚡</div>
+    <p class="how-sub">Zero nonsense. Six steps. Real trades — secured every step of the way.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-envelope"></i></div>
+        <h3>Sign Up with Campus Email</h3>
+        <p>Use your institutional email (.edu or .ac.in). No outsiders. Every account tied to a real student.</p>
+        <span class="step-tag" style="background:rgba(255,0,170,.2);color:var(--pink)"><i class="fas fa-envelope"></i> Institutional Email</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Verify Email via OTP</h3>
+        <p>6-digit OTP sent to your campus email. Confirms your identity — only genuine students can register.</p>
+        <span class="step-tag" style="background:rgba(0,255,136,.15);color:var(--neon-green)"><i class="fas fa-shield-alt"></i> OTP Verified</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-robot"></i></div>
+        <h3>Pass Human Verification</h3>
+        <p>Cloudflare Turnstile stops bots and automated spam accounts in under 2 seconds.</p>
+        <span class="step-tag" style="background:rgba(255,238,0,.15);color:var(--yellow)"><i class="fas fa-robot"></i> Anti-Bot Protection</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-camera"></i></div>
+        <h3>Photograph &amp; Post</h3>
+        <p>Use the built-in camera API to photograph items and post listings in seconds — set price and category.</p>
+        <span class="step-tag" style="background:rgba(85,0,255,.15);color:#a374ff)"><i class="fas fa-camera"></i> In-Browser Camera</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <div class="step-icon"><i class="fas fa-lock"></i></div>
+        <h3>Buy with Escrow Protection</h3>
+        <p>Payment locked in escrow instantly. Money never reaches the seller until you physically confirm via QR scan on campus.</p>
+        <span class="step-tag" style="background:rgba(0,255,136,.15);color:var(--neon-green)"><i class="fas fa-lock"></i> Escrow Protected</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <div class="step-icon"><i class="fas fa-qrcode"></i></div>
+        <h3>Meet, Scan QR &amp; Done</h3>
+        <p>Meet on campus. Buyer shows one-time QR code — seller scans to confirm handover. Escrow releases instantly.</p>
+        <span class="step-tag" style="background:rgba(255,0,170,.2);color:var(--pink)"><i class="fas fa-qrcode"></i> QR Handover</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="feat-section" id="feat-section">
+    <div style="text-align:center;margin-bottom:16px">
+      <div class="section-eyebrow" style="text-align:center">Security Features</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:54px;color:var(--black);line-height:1;margin-bottom:10px">BUILT FOR CAMPUS SAFETY</div>
+      <p style="color:var(--text2);font-size:15px;max-width:540px;margin:0 auto;font-weight:500">Every feature engineered from the ground up to eliminate fraud and protect students</p>
+    </div>
+    <div style="margin-bottom:48px"></div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--black);color:var(--white)"><i class="fas fa-user-shield"></i></div>
+        <h3>Institutional Verification</h3>
+        <p>Only students with verified campus emails (.edu / .ac.in) can access. No anonymous users, ever. Every account is tied to a real person.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--pink-light);color:var(--pink);border-color:var(--pink)"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Geofence Access Control</h3>
+        <p>Live GPS verification with the Haversine formula restricts marketplace access to within your campus. Off-campus users get limited access.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--yellow);color:var(--black)"><i class="fas fa-qrcode"></i></div>
+        <h3>QR Transaction Codes</h3>
+        <p>Every physical exchange confirmed via one-time, time-expiring QR codes. Seller scans buyer's QR → payment releases from escrow automatically.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--blue-light);color:var(--blue-electric);border-color:var(--blue-electric)"><i class="fas fa-lock"></i></div>
+        <h3>Escrow Payments</h3>
+        <p>Funds locked in escrow on purchase — released only after both parties confirm the exchange physically. Your money is always protected.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--red-light);color:var(--red);border-color:var(--red)"><i class="fas fa-robot"></i></div>
+        <h3>Bot Protection</h3>
+        <p>Cloudflare Turnstile human verification stops bots, fake accounts, and automated fraud attempts before they reach the marketplace.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:var(--green-light);color:var(--green);border-color:var(--green)"><i class="fas fa-star"></i></div>
+        <h3>Trust Score Engine</h3>
+        <p>Dynamic trust scores built from transaction history, star ratings, and cancellation patterns keep the entire campus community accountable.</p>
+      </div>
+    </div>
+    <div style="margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px;margin-left:auto;margin-right:auto">
+      <div style="background:var(--black);border:2px solid var(--black);border-radius:16px;padding:20px;text-align:center;box-shadow:4px 4px 0 var(--pink)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--pink)">AES</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">256-bit Encryption</div>
+      </div>
+      <div style="background:var(--black);border:2px solid var(--black);border-radius:16px;padding:20px;text-align:center;box-shadow:4px 4px 0 var(--yellow)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--yellow)">GPS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Live Geofencing</div>
+      </div>
+      <div style="background:var(--black);border:2px solid var(--black);border-radius:16px;padding:20px;text-align:center;box-shadow:4px 4px 0 var(--neon-green)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--neon-green)">QR</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Secure Handover</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section class="why-section">
+    <div class="why-inner">
+      <div class="section-eyebrow">Why CampusTrade?</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--white);line-height:1;margin-bottom:16px">THE ONLY MARKETPLACE<br><span style="color:var(--pink)">BUILT FOR YOU</span></div>
+      <p class="why-sub">No random strangers. No scams. No fake listings. Only verified students from your own campus — trading safely with technology-backed security.</p>
+      <div class="why-tags">
+        <span class="why-tag">🔒 Zero Fraud</span>
+        <span class="why-tag">📍 On-Campus Only</span>
+        <span class="why-tag">⚡ Instant Deals</span>
+        <span class="why-tag">💸 Best Prices</span>
+        <span class="why-tag">🎓 Student Only</span>
+        <span class="why-tag">🔐 Escrow Safe</span>
+        <span class="why-tag">📱 QR Verified</span>
+        <span class="why-tag">⭐ Rated Sellers</span>
+      </div>
+      <div style="margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-pink btn-lg" id="whySignupBtn" onclick="goToSignup()"><i class="fas fa-rocket"></i> Join the Drop</button>
+        <button class="btn btn-outline btn-lg" style="color:var(--white);border-color:rgba(255,255,255,.4)" onclick="homeScrollTo('how-section')"><i class="fas fa-info-circle"></i> Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta-wrap" id="contact-section">
+    <div style="position:relative;z-index:1">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--black);border-radius:100px;padding:7px 20px;font-size:11px;font-weight:800;color:var(--white);margin-bottom:20px;letter-spacing:1.5px;text-transform:uppercase"><i class="fas fa-graduation-cap" style="color:var(--pink)"></i> Campus-Only Platform</div>
+      <h2>Ready to Start<br>Trading Safely?</h2>
+      <p>Join thousands of students buying, selling &amp; renting on campus — the secure way.</p>
+      <div class="footer-cta-btns">
+        <button class="btn btn-primary btn-lg" id="footerSignupBtn"><i class="fas fa-rocket"></i> Create Free Account</button>
+        <button class="btn btn-outline btn-lg" id="footerLoginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="home-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo" style="color:var(--white)">
+          <div class="logo-icon" style="background:var(--pink)">🎓</div>
+          CampusTrade
+        </div>
+        <p>The secure peer-to-peer marketplace built exclusively for college students. Trade smarter, stay safer on campus.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fab fa-twitter"></i></div>
+          <div class="soc-btn"><i class="fab fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fab fa-linkedin"></i></div>
+          <div class="soc-btn"><i class="fab fa-discord"></i></div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a onclick="homeScrollTo('how-section')">How It Works</a>
+          <a onclick="homeScrollTo('feat-section')">Features</a>
+          <a>Pricing</a>
+          <a>Campus Partners</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a>Privacy Policy</a>
+          <a>Terms of Service</a>
+          <a>Cookie Policy</a>
+          <a>Security</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a>Help Center</a>
+          <a>Contact Us</a>
+          <a>Trust &amp; Safety</a>
+          <a>Report a Bug</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2025 CampusTrade · Secure Campus Marketplace · Built for Students</span>
+      <div class="footer-bar-links">
+        <a>Privacy</a>
+        <a>Terms</a>
+        <a>Cookies</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     CLOUDFLARE VERIFY PAGE
+══════════════════════════════════════ -->
+<div id="pg-cf" class="page">
+  <div class="cf-bg-circle" style="width:300px;height:300px;top:-100px;left:-100px"></div>
+  <div class="cf-bg-circle" style="width:200px;height:200px;bottom:-50px;right:-50px;opacity:.5"></div>
+  <div class="cf-wrap">
+    <button class="cf-back" id="cfBackBtn"><i class="fas fa-arrow-left"></i> Back to Sign Up</button>
+    <div class="cf-box">
+      <div class="cf-shield"><i class="fas fa-shield-halved"></i></div>
+      <h2>Security Check</h2>
+      <p class="cf-desc">Before we create your account, please confirm you are a real person and not an automated bot. This protects our campus community.</p>
+      <div class="cf-verify-box" id="cfArea">
+        <div class="cf-cb" id="cfCb"></div>
+        <div class="cf-txt"><h4>I am a human</h4><p>Click to verify — powered by Cloudflare</p></div>
+        <svg width="36" height="15" viewBox="0 0 110 40" fill="none"><rect width="110" height="40" rx="5" fill="#F38020"/><text x="55" y="26" font-family="Arial" font-size="13" fill="white" text-anchor="middle" font-weight="bold">Cloudflare</text></svg>
+      </div>
+      <div class="cf-brand-row"><i class="fas fa-lock"></i> Protected by Cloudflare Turnstile · Privacy Policy</div>
+      <p class="cf-disclaimer">This security check verifies you're a real person. No personal data is collected during this process.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SIGNUP PAGE
+══════════════════════════════════════ -->
+<div id="pg-auth" class="page">
+  <div class="auth-wrap">
+    <button class="auth-back" id="authBackBtn"><i class="fas fa-arrow-left"></i> Back to Home</button>
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:22px">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:var(--black);font-family:'Space Grotesk',sans-serif">
+          <div class="logo-icon" style="width:32px;height:32px;font-size:16px">🎓</div> CampusTrade
+        </div>
+      </div>
+      <div class="auth-tab-row">
+        <button class="auth-tab" id="tab-to-login">Login</button>
+        <button class="auth-tab active" id="tab-to-signup">Sign Up</button>
+      </div>
+      <!-- SIGNUP FORM -->
+      <div class="auth-form-pane active" id="form-signup">
+        <h2 style="font-size:22px;margin-bottom:4px">Create your account</h2>
+        <p class="subtitle">Use your institutional campus email to join</p>
+        <div class="input-group">
+          <label>Full Name</label>
+          <div class="input-icon-wrap"><i class="fas fa-user in-icon"></i><input class="input" type="text" id="su-name" placeholder="Arjun Sharma" autocomplete="name"></div>
+          <div class="field-error" id="err-su-name">Please enter your full name</div>
+        </div>
+        <div class="input-group">
+          <label>Campus Email (.edu or .ac.in)</label>
+          <div class="input-icon-wrap"><i class="fas fa-envelope in-icon"></i><input class="input" type="email" id="su-email" placeholder="you@college.edu" autocomplete="email"></div>
+          <div class="field-error" id="err-su-email">Please enter a valid institutional email</div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-icon-wrap"><i class="fas fa-lock in-icon"></i><input class="input" type="password" id="su-pass" placeholder="Create a strong password" autocomplete="new-password"><button class="toggle-pass" type="button" onclick="togglePass('su-pass',this)"><i class="fas fa-eye"></i></button></div>
+          <div class="pw-strength"><div class="pw-bar"><div class="pw-fill" id="su-pw-fill"></div></div><div class="pw-label" id="su-pw-label">Enter a password</div></div>
+          <div class="field-error" id="err-su-pass">Password must be at least 8 characters</div>
+        </div>
+        <div class="input-group">
+          <label>Department</label>
+          <select class="input" id="su-dept">
+            <option value="">Select your department</option>
+            <option>Computer Science</option>
+            <option>Electrical Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Business Administration</option>
+            <option>Physics / Chemistry</option>
+            <option>Mathematics</option>
+            <option>Arts &amp; Humanities</option>
+          </select>
+          <div class="field-error" id="err-su-dept">Please select your department</div>
+        </div>
+        <button class="btn btn-pink w-full" id="signupBtn" style="margin-top:4px"><i class="fas fa-paper-plane"></i> Send OTP &amp; Continue</button>
+        <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:12px;font-weight:500">By signing up, you agree to our <span style="color:var(--pink);cursor:pointer;font-weight:700">Terms of Service</span> and <span style="color:var(--pink);cursor:pointer;font-weight:700">Privacy Policy</span></div>
+      </div>
+      <!-- OTP FORM -->
+      <div class="auth-form-pane" id="form-otp">
+        <div style="text-align:center;margin-bottom:22px">
+          <div style="font-size:52px;margin-bottom:12px">📬</div>
+          <h2 style="font-size:20px">Verify Your Email</h2>
+          <p class="subtitle" id="otp-sub">Enter the 6-digit OTP sent to your email</p>
+        </div>
+        <div class="otp-row">
+          <input class="otp-box" maxlength="1" id="o0" oninput="otpNext(0)">
+          <input class="otp-box" maxlength="1" id="o1" oninput="otpNext(1)">
+          <input class="otp-box" maxlength="1" id="o2" oninput="otpNext(2)">
+          <input class="otp-box" maxlength="1" id="o3" oninput="otpNext(3)">
+          <input class="otp-box" maxlength="1" id="o4" oninput="otpNext(4)">
+          <input class="otp-box" maxlength="1" id="o5" oninput="otpNext(5)">
+        </div>
+        <p class="otp-hint">Demo OTP is always: <strong style="color:var(--pink)">123456</strong></p>
+        <button class="btn btn-pink w-full mb-12" id="otpVerifyBtn"><i class="fas fa-check-circle"></i> Verify OTP</button>
+        <p style="text-align:center;font-size:12px;color:var(--text2);font-weight:600">Didn't get it? <span style="color:var(--pink);cursor:pointer;font-weight:800" id="resendBtn">Resend OTP</span></p>
+        <button class="auth-back" id="otpBackBtn" style="margin-top:12px;display:block;width:100%;justify-content:center"><i class="fas fa-arrow-left"></i> Back to Sign Up</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="pg-login" class="page">
+  <div class="login-left">
+    <div class="login-left-inner">
+      <div class="login-brand-logo">🎓</div>
+      <h1>WELCOME BACK TO<br><span>CAMPUSTRADE</span></h1>
+      <p>Your campus marketplace — secured by an advanced cryptographic layer and live geofencing.</p>
+      
+      <div style="background:rgba(255,0,170,0.05); border:2px solid rgba(255,0,170,0.3); border-radius:16px; padding:24px; text-align:left; margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div style="font-size:12px; font-weight:800; color:var(--pink); letter-spacing:1px; text-transform:uppercase;"><i class="fas fa-server"></i> Live Network Status</div>
+          <div style="width:10px; height:10px; border-radius:50%; background:var(--neon-green); box-shadow:0 0 10px var(--neon-green); animation: pulse 2s infinite;"></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div>
+            <div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; margin-bottom:4px; font-weight:600;">Active Escrows</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--white);" id="loginLiveEscrows">₹45,200</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; margin-bottom:4px; font-weight:600;">Geofence Node</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--neon-green);">LOCKED</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; margin-bottom:4px; font-weight:600;">Auth Hashes</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--white);">SHA-256</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; margin-bottom:4px; font-weight:600;">Threats Blocked</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--white);" id="loginLiveThreats">1,402</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-logo-row">
+        <div style="display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--black)">
+          <div class="logo-icon" style="width:30px;height:30px;font-size:14px;border-radius:8px">🎓</div> CampusTrade
+        </div>
+      </div>
+      <h2>Sign in to your account</h2>
+      <p class="login-sub">Enter your campus credentials to continue</p>
+      <div class="input-group">
+        <label>Campus Email</label>
+        <div class="input-icon-wrap"><i class="fas fa-envelope in-icon"></i><input class="input" type="email" id="li-email" placeholder="you@college.edu" autocomplete="email"></div>
+        <div class="field-error" id="err-li-email">Please enter your email</div>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-icon-wrap"><i class="fas fa-lock in-icon"></i><input class="input" type="password" id="li-pass" placeholder="Your password" autocomplete="current-password"><button class="toggle-pass" type="button" onclick="togglePass('li-pass',this)"><i class="fas fa-eye"></i></button></div>
+        <div class="field-error" id="err-li-pass">Please enter your password</div>
+      </div>
+      <div class="login-row">
+        <label class="checkbox-wrap"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
+        <button class="forgot-link" onclick="handleForgotPw()">Forgot password?</button>
+      </div>
+      <button class="btn btn-pink w-full mb-16" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Sign In Securely</button>
+      <div class="divider">or continue with demo accounts</div>
+      <div class="demo-row">
+        <button class="demo-btn" onclick="demoLogin('priya@college.edu','pass123')">
+          <div class="demo-av">P</div>
+          <div><div style="font-weight:800">Priya Mehta</div><div style="font-size:11px;color:var(--text3)">Demo Seller · Computer Science</div></div>
+          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--pink);font-size:12px"></i>
+        </button>
+        <button class="demo-btn" onclick="demoLogin('rahul@college.edu','pass123')">
+          <div class="demo-av" style="background:var(--blue-electric)">R</div>
+          <div><div style="font-weight:800">Rahul Singh</div><div style="font-size:11px;color:var(--text3)">Demo Buyer · Electrical Engg.</div></div>
+          <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--pink);font-size:12px"></i>
+        </button>
+      </div>
+      <div class="security-badge"><i class="fas fa-lock" style="color:var(--green)"></i><span>256-bit encrypted · Secure session</span></div>
+      <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:12px;font-weight:600">Don't have an account? <span style="color:var(--pink);cursor:pointer;font-weight:800" id="loginToSignupLink">Create one free →</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════ -->
+<div id="pg-app">
+  <!-- TOP NAV -->
+  <nav class="app-nav">
+    <div class="logo"><div class="logo-icon">🎓</div> CampusTrade</div>
+    <div class="nav-search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search listings..." id="searchBox" oninput="onSearch()">
+    </div>
+    <div class="nav-actions">
+      <div class="nav-btn" id="notifNavBtn" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="n-badge" id="notifCount" style="display:none">0</span>
+      </div>
+      <div class="nav-btn" id="walletNavBtn" title="Wallet"><i class="fas fa-wallet"></i></div>
+      <button class="btn btn-pink btn-sm" id="postNavBtn"><i class="fas fa-plus"></i> Post</button>
+      <div class="user-avatar" id="userAv" title="Profile"></div>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Main</div>
+        <div class="sidebar-item active" data-section="dashboard"><i class="fas fa-home si-ico"></i> Dashboard</div>
+        <div class="sidebar-item" data-section="marketplace"><i class="fas fa-store si-ico"></i> Marketplace</div>
+        <div class="sidebar-item" data-section="rentals"><i class="fas fa-calendar-alt si-ico"></i> Rentals</div>
+        <div class="sidebar-item" data-section="transactions"><i class="fas fa-exchange-alt si-ico"></i> Transactions</div>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">Account</div>
+        <div class="sidebar-item" data-section="mylistings"><i class="fas fa-tags si-ico"></i> My Listings</div>
+        <div class="sidebar-item" data-section="profile"><i class="fas fa-user si-ico"></i> Profile</div>
+        <div class="sidebar-item" data-section="notifications"><i class="fas fa-bell si-ico"></i> Notifications <span class="si-count" id="sideNotifCount" style="display:none">0</span></div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-item" id="logoutBtn" style="color:var(--red)"><i class="fas fa-sign-out-alt si-ico" style="color:var(--red)"></i> Logout</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- GEO BANNER -->
+      <div class="geo-bar checking" id="geoBanner"><i class="fas fa-location-arrow"></i> <span id="geoMsg">Verifying campus location...</span> <button class="btn btn-sm btn-outline" style="margin-left:auto;font-size:11px;padding:4px 12px" id="recheckGeoBtn">Re-check</button></div>
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="sec-dashboard">
+        <div class="sec-header">
+          <div><h1 id="greetingH">Dashboard</h1><p id="greetingSub"></p></div>
+          <button class="btn btn-pink btn-sm" id="dashPostBtn"><i class="fas fa-plus"></i> Post Listing</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+          <div class="wallet-hero">
+            <div class="wallet-label"><i class="fas fa-wallet"></i> &nbsp;Wallet Balance</div>
+            <div class="wallet-amount" id="dashWalletAmt">₹500</div>
+            <div class="wallet-sub">Campus Escrow Wallet</div>
+            <div style="margin-top:16px;position:relative;z-index:1"><button class="btn btn-sm btn-pink" id="dashAddFundsBtn"><i class="fas fa-plus-circle"></i> Add Funds</button></div>
+          </div>
+          <div class="trust-widget">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div>
+                <div style="font-size:10px;color:var(--text2);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px"><i class="fas fa-shield-alt" style="color:var(--pink)"></i> Trust Score</div>
+                <div id="trustBadgeWidget"></div>
+              </div>
+              <div class="trust-num" id="dashTrustNum">100</div>
+            </div>
+            <div class="trust-bar-bg"><div class="trust-fill" id="dashTrustFill" style="width:50%"></div></div>
+            <div class="trust-markers"><span>0 New</span><span>100 Good</span><span>200 Legend</span></div>
+          </div>
+        </div>
+        <div class="stats-row" id="dashStats"></div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;font-weight:400;margin-bottom:14px;color:var(--black);letter-spacing:.5px">Recent Activity</h3>
+        <div id="recentAct"></div>
+      </section>
+
+      <!-- MARKETPLACE -->
+      <section class="section" id="sec-marketplace">
+        <div class="sec-header">
+          <div><h1>Marketplace</h1><p>Discover items from your campus community</p></div>
+          <button class="btn btn-pink btn-sm" id="mktPostBtn"><i class="fas fa-plus"></i> Post Listing</button>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="chip active" data-cat="all">🏠 All</button>
+          <button class="chip" data-cat="Books">📚 Books</button>
+          <button class="chip" data-cat="Electronics">💻 Electronics</button>
+          <button class="chip" data-cat="Hostel Items">🛏️ Hostel</button>
+          <button class="chip" data-cat="Clothes">👕 Clothes</button>
+          <button class="chip" data-cat="Sports">⚽ Sports</button>
+          <button class="chip" data-cat="Rental">📅 Rentals</button>
+        </div>
+        <div class="listings-grid" id="mktGrid"></div>
+      </section>
+
+      <!-- RENTALS -->
+      <section class="section" id="sec-rentals">
+        <div class="sec-header"><div><h1>My Rentals</h1><p>Track active and past rental items</p></div></div>
+        <div class="stats-row" style="margin-bottom:20px">
+          <div class="stat-card"><div class="sc-icon" style="background:var(--blue-light);border-color:var(--blue-electric)"><i class="fas fa-calendar-check" style="color:var(--blue-electric)"></i></div><div class="sc-num" id="rentActiveN">0</div><div class="sc-label">Active Rentals</div></div>
+          <div class="stat-card"><div class="sc-icon" style="background:var(--red-light);border-color:var(--red)"><i class="fas fa-exclamation-circle" style="color:var(--red)"></i></div><div class="sc-num" id="rentOverdueN">0</div><div class="sc-label">Overdue</div></div>
+          <div class="stat-card"><div class="sc-icon" style="background:var(--green-light);border-color:var(--green)"><i class="fas fa-check-circle" style="color:var(--green)"></i></div><div class="sc-num" id="rentReturnedN">0</div><div class="sc-label">Returned</div></div>
+        </div>
+        <div id="rentalsList"></div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="section" id="sec-transactions">
+        <div class="sec-header"><div><h1>Transactions</h1><p>All your buying and selling history</p></div></div>
+        <div id="txList"></div>
+      </section>
+
+      <!-- MY LISTINGS -->
+      <section class="section" id="sec-mylistings">
+        <div class="sec-header">
+          <div><h1>My Listings</h1><p>Items you've posted for sale or rent</p></div>
+          <button class="btn btn-pink btn-sm" id="myListPostBtn"><i class="fas fa-plus"></i> New Listing</button>
+        </div>
+        <div class="listings-grid" id="myListGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="section" id="sec-profile">
+        <div class="sec-header"><div><h1>My Profile</h1></div></div>
+        <div class="profile-hero">
+          <div class="profile-av-big" id="profileAvBig"></div>
+          <div class="profile-info">
+            <h2 id="profileName"></h2>
+            <p id="profileEmail"></p>
+            <p class="dept" id="profileDept"></p>
+            <div id="profileTrustBadge" style="margin-top:10px"></div>
+          </div>
+          <div style="margin-left:auto;text-align:right">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--white);line-height:1" id="profileTrustNum"></div>
+            <div style="font-size:10px;color:rgba(255,255,255,.4);font-weight:800;text-transform:uppercase;letter-spacing:1px">Trust Score</div>
+          </div>
+        </div>
+        <div class="stats-row mb-20" id="profileStats"></div>
+        <div class="trust-widget">
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;font-weight:400;margin-bottom:14px"><i class="fas fa-shield-alt" style="color:var(--pink)"></i> Trust Score Breakdown</h3>
+          <div class="trust-bar-bg" style="margin-bottom:8px"><div class="trust-fill" id="profileTrustFill"></div></div>
+          <div class="trust-markers" style="margin-bottom:16px"><span>New</span><span>Trusted</span><span>Legend</span></div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap">
+            <div style="font-size:13px;font-weight:600"><span style="color:var(--green);font-weight:800">+10</span> <span style="color:var(--text2)">per completed deal</span></div>
+            <div style="font-size:13px;font-weight:600"><span style="color:var(--amber);font-weight:800">+5</span> <span style="color:var(--text2)">per 5-star rating</span></div>
+            <div style="font-size:13px;font-weight:600"><span style="color:var(--red);font-weight:800">−15</span> <span style="color:var(--text2)">per cancellation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="section" id="sec-notifications">
+        <div class="sec-header">
+          <div><h1>Notifications</h1></div>
+          <button class="btn btn-outline btn-sm" id="clearNotifBtn">Mark all read</button>
+        </div>
+        <div id="notifList"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- POST LISTING -->
+<div class="overlay" id="mo-post">
+  <div class="modal modal-md">
+    <div class="modal-close" data-close="mo-post"><i class="fas fa-times"></i></div>
+    <h2>Post a Listing</h2>
+    <p class="subtitle">Share an item with your campus community</p>
+    <div class="input-group"><label>Item Title</label><input class="input" type="text" id="p-title" placeholder="e.g. Data Structures Textbook"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="input-group"><label>Category</label><select class="input" id="p-cat"><option>Books</option><option>Electronics</option><option>Hostel Items</option><option>Clothes</option><option>Sports</option><option>Other</option></select></div>
+      <div class="input-group"><label>Type</label><select class="input" id="p-type"><option value="sell">Sell</option><option value="rent">Rent</option><option value="free">Give Away</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="input-group"><label>Price (₹)</label><input class="input" type="number" id="p-price" placeholder="0 for free" min="0"></div>
+      <div class="input-group" id="p-dur-wrap" style="display:none"><label>Rental Duration</label><select class="input" id="p-dur"><option value="1 month">1 Month</option><option value="semester">Full Semester</option></select></div>
+      <div class="input-group" id="p-cat-wrap"><label>Item Emoji</label><input class="input" type="text" id="p-emoji" placeholder="📚" maxlength="2" style="font-size:20px"></div>
+    </div>
+    <div class="input-group"><label>Description</label><textarea class="input" id="p-desc" placeholder="Condition, details, pickup location..."></textarea></div>
+    <button type="button" class="btn btn-outline w-full" id="openCamBtn" style="margin-bottom:12px"><i class="fas fa-camera" style="color:var(--pink)"></i> Take Item Photos with Camera</button>
+    <button class="btn btn-pink w-full" id="postSubmitBtn"><i class="fas fa-check-circle"></i> Post Listing</button>
+  </div>
+</div>
+
+<!-- ITEM DETAIL -->
+<div class="overlay" id="mo-item">
+  <div class="modal modal-md">
+    <div class="modal-close" data-close="mo-item"><i class="fas fa-times"></i></div>
+    <div style="height:200px;background:var(--cream2);background-size:cover;background-position:center;border:2px solid var(--black);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:18px" id="item-emo"></div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="font-size:20px;flex:1" id="item-title"></h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;flex-shrink:0;line-height:1" id="item-price"></div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px" id="item-tags"></div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:18px;font-weight:500" id="item-desc"></p>
+    <div style="background:var(--cream);border:2px solid var(--black);border-radius:12px;padding:14px;margin-bottom:18px;box-shadow:3px 3px 0 var(--black)">
+      <div style="font-size:10px;color:var(--text2);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Seller</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="lc-av" style="width:38px;height:38px;font-size:14px" id="item-seller-av"></div>
+        <div><div style="font-size:14px;font-weight:800;color:var(--black)" id="item-seller-name"></div><div style="font-size:12px;color:var(--text2);margin-top:2px;font-weight:500" id="item-seller-score"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px" id="item-actions"></div>
+  </div>
+</div>
+
+<!-- PAYMENT / ESCROW -->
+<div class="overlay" id="mo-pay">
+  <div class="modal modal-md">
+    <div class="modal-close" data-close="mo-pay"><i class="fas fa-times"></i></div>
+    <h2><i class="fas fa-lock" style="color:var(--pink)"></i> Secure Escrow Payment</h2>
+    <p class="subtitle">Funds held safely until QR verification at meetup</p>
+    <div class="steps" id="paySteps"></div>
+    <div id="payContent"></div>
+  </div>
+</div>
+
+<!-- QR CODE -->
+<div class="overlay" id="mo-qr">
+  <div class="modal modal-sm" style="text-align:center">
+    <div class="modal-close" data-close="mo-qr"><i class="fas fa-times"></i></div>
+    <h2 style="margin-bottom:5px"><i class="fas fa-qrcode" style="color:var(--pink)"></i> Transaction QR</h2>
+    <p class="subtitle">Show this to the seller at meetup</p>
+    <div style="display:flex;justify-content:center;margin-bottom:12px" id="qrDisplay"></div>
+    <div class="qr-token" id="qrToken"></div>
+    <div class="qr-expire"><i class="fas fa-clock"></i> Expires in <strong id="qrTimerTxt">10:00</strong></div>
+    <div id="qrScanSection" style="display:none">
+      <div class="divider">Seller: Scan buyer's QR</div>
+      <div class="input-group"><label>Paste QR Token from Buyer</label><input class="input" type="text" id="qrScanInput" placeholder="Paste token here..." style="font-family:monospace;font-size:12px"></div>
+      <button class="btn btn-success w-full" id="qrVerifyBtn"><i class="fas fa-check-circle"></i> Verify &amp; Release Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- WALLET -->
+<div class="overlay" id="mo-wallet">
+  <div class="modal modal-sm">
+    <div class="modal-close" data-close="mo-wallet"><i class="fas fa-times"></i></div>
+    <h2><i class="fas fa-wallet" style="color:var(--pink)"></i> Campus Wallet</h2>
+    <p class="subtitle">Manage your escrow wallet balance</p>
+    <div class="wallet-hero mb-20">
+      <div class="wallet-label">Available Balance</div>
+      <div class="wallet-amount" id="modalWalletAmt">₹0</div>
+    </div>
+    <div class="input-group"><label>Add Funds (₹)</label><input class="input" type="number" id="addAmt" placeholder="Amount to add" min="1"></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-outline btn-sm" onclick="setAddAmt(200)">+₹200</button>
+      <button class="btn btn-outline btn-sm" onclick="setAddAmt(500)">+₹500</button>
+      <button class="btn btn-outline btn-sm" onclick="setAddAmt(1000)">+₹1000</button>
+      <button class="btn btn-outline btn-sm" onclick="setAddAmt(2000)">+₹2000</button>
+    </div>
+    <button class="btn btn-pink w-full" id="addFundsBtn"><i class="fas fa-plus-circle"></i> Add Funds (Simulated)</button>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="overlay" id="mo-chat">
+  <div class="modal modal-md">
+    <div class="modal-close" data-close="mo-chat"><i class="fas fa-times"></i></div>
+    <h2 style="margin-bottom:3px"><i class="fas fa-comment-dots" style="color:var(--pink)"></i> Chat with <span id="chatWithName"></span></h2>
+    <p class="subtitle" id="chatItemLabel"></p>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-input-row"><input class="input" type="text" id="chatInput" placeholder="Type a message..."><button class="btn btn-pink btn-icon-round" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button></div>
+  </div>
+</div>
+
+<!-- RATE -->
+<div class="overlay" id="mo-rate">
+  <div class="modal modal-sm" style="text-align:center">
+    <div class="modal-close" data-close="mo-rate"><i class="fas fa-times"></i></div>
+    <div style="font-size:52px;margin-bottom:12px">⭐</div>
+    <h2 style="margin-bottom:5px">Rate the Seller</h2>
+    <p class="subtitle">How was your experience?</p>
+    <div class="stars-input" id="starsInput" style="justify-content:center">
+      <span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span>
+    </div>
+    <div class="input-group mt-12"><label>Comment (optional)</label><textarea class="input" id="ratingComment" placeholder="Tell others about your experience"></textarea></div>
+    <button class="btn btn-pink w-full" id="submitRatingBtn"><i class="fas fa-check"></i> Submit Rating</button>
+  </div>
+</div>
+
+<!-- PAYMENT GATEWAY -->
+<div class="overlay" id="mo-pgw">
+  <div class="modal modal-md">
+    <div class="modal-close" data-close="mo-pgw"><i class="fas fa-times"></i></div>
+    <h2><i class="fas fa-credit-card" style="color:var(--pink)"></i> Add Funds to Wallet</h2>
+    <p class="subtitle">Top up your campus escrow wallet securely</p>
+    <div class="amt-display">
+      <div class="amt-lbl"><i class="fas fa-wallet"></i> Amount to Add</div>
+      <div class="amt-big" id="pgwAmtDisplay">₹500</div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-outline btn-sm" onclick="setPgwAmt(200)">₹200</button>
+      <button class="btn btn-outline btn-sm" onclick="setPgwAmt(500)">₹500</button>
+      <button class="btn btn-outline btn-sm" onclick="setPgwAmt(1000)">₹1,000</button>
+      <button class="btn btn-outline btn-sm" onclick="setPgwAmt(2000)">₹2,000</button>
+      <button class="btn btn-outline btn-sm" onclick="setPgwAmt(5000)">₹5,000</button>
+    </div>
+    <div class="input-group"><label>Custom Amount (₹)</label><div class="input-icon-wrap"><i class="fas fa-rupee-sign in-icon"></i><input class="input" type="number" id="pgwCustomAmt" placeholder="Enter amount" min="1" oninput="pgwAmtChange()"></div></div>
+    <div class="pgw-tabs" id="pgwTabsRow">
+      <button class="pgw-tab active" data-pgw="upi"><i class="fas fa-mobile-alt"></i> UPI</button>
+      <button class="pgw-tab" data-pgw="card"><i class="fas fa-credit-card"></i> Card</button>
+      <button class="pgw-tab" data-pgw="netbank"><i class="fas fa-university"></i> Net Banking</button>
+    </div>
+    <div class="pgw-pane active" id="pgw-upi">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;font-weight:600">Select your UPI app</p>
+      <div class="upi-app-grid">
+        <div class="upi-app" onclick="selUpi(this)" data-app="gpay"><div class="upi-app-emo">🟢</div><div class="upi-app-name">GPay</div></div>
+        <div class="upi-app" onclick="selUpi(this)" data-app="phonepe"><div class="upi-app-emo">🟣</div><div class="upi-app-name">PhonePe</div></div>
+        <div class="upi-app" onclick="selUpi(this)" data-app="paytm"><div class="upi-app-emo">🔵</div><div class="upi-app-name">Paytm</div></div>
+        <div class="upi-app" onclick="selUpi(this)" data-app="bhim"><div class="upi-app-emo">🇮🇳</div><div class="upi-app-name">BHIM</div></div>
+      </div>
+      <div class="input-group"><label>Or enter UPI ID manually</label><div class="input-icon-wrap"><i class="fas fa-at in-icon"></i><input class="input" type="text" id="upiId" placeholder="yourname@upi"></div></div>
+      <div class="secure-note"><i class="fas fa-lock"></i> Secured by 256-bit SSL · RBI Compliant</div>
+      <button class="btn pay-confirm-btn" id="upiPayBtn"><i class="fas fa-paper-plane"></i> Pay via UPI</button>
+    </div>
+    <div class="pgw-pane" id="pgw-card">
+      <div class="card-visual">
+        <div class="card-num-display" id="cardNumDisplay">•••• &nbsp; •••• &nbsp; •••• &nbsp; ••••</div>
+        <div class="card-row"><span id="cardNameDisplay">CARD HOLDER</span><span id="cardExpDisplay">MM/YY</span></div>
+      </div>
+      <div class="input-group"><label>Card Number</label><input class="input" type="text" id="cardNum" maxlength="19" placeholder="0000 0000 0000 0000" oninput="fmtCard(this)"></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px">
+        <div class="input-group"><label>Cardholder Name</label><input class="input" type="text" id="cardName" placeholder="Full Name" oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'CARD HOLDER'"></div>
+        <div class="input-group"><label>Expiry</label><input class="input" type="text" id="cardExp" maxlength="5" placeholder="MM/YY" oninput="fmtExp(this)"></div>
+        <div class="input-group"><label>CVV</label><input class="input" type="password" id="cardCvv" maxlength="3" placeholder="•••"></div>
+      </div>
+      <div class="secure-note"><i class="fas fa-lock"></i> Card details encrypted · PCI DSS Compliant</div>
+      <button class="btn pay-confirm-btn" id="cardPayBtn"><i class="fas fa-credit-card"></i> Pay with Card</button>
+    </div>
+    <div class="pgw-pane" id="pgw-netbank">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;font-weight:600">Select your bank</p>
+      <div class="net-banks">
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">🏛️</div><div class="net-bank-name">SBI</div></div>
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">🏦</div><div class="net-bank-name">HDFC Bank</div></div>
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">🏧</div><div class="net-bank-name">ICICI Bank</div></div>
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">💳</div><div class="net-bank-name">Axis Bank</div></div>
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">🏪</div><div class="net-bank-name">Kotak Bank</div></div>
+        <div class="net-bank" onclick="selBank(this)"><div class="net-bank-icon">🏬</div><div class="net-bank-name">PNB</div></div>
+      </div>
+      <div class="secure-note"><i class="fas fa-university"></i> You will be redirected to your bank's secure portal</div>
+      <button class="btn pay-confirm-btn" id="netPayBtn"><i class="fas fa-university"></i> Proceed to Net Banking</button>
+    </div>
+    <div id="pgwProcessing" style="display:none;text-align:center;padding:24px 0">
+      <div style="width:52px;height:52px;border:3px solid var(--pink-light);border-top-color:var(--pink);border-radius:50%;animation:cfSpin .8s linear infinite;margin:0 auto 14px"></div>
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:5px;color:var(--black)">Processing Payment...</h3>
+      <p style="font-size:13px;color:var(--text2);font-weight:500">Please do not close this window</p>
+    </div>
+    <div id="pgwSuccess" style="display:none;text-align:center;padding:20px 0">
+      <div style="font-size:52px;margin-bottom:12px">✅</div>
+      <h3 style="font-size:22px;font-weight:800;color:var(--green);margin-bottom:7px">Payment Successful!</h3>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--pink);margin:10px 0" id="pgwSuccessAmt">₹0</div>
+      <p style="font-size:12px;color:var(--text3);margin-bottom:18px;font-weight:600">Transaction ID: <span id="pgwTxId" style="color:var(--text2);font-family:monospace"></span></p>
+      <button class="btn btn-success w-full" onclick="closeM('mo-pgw')"><i class="fas fa-check"></i> Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMERA OVERLAY -->
+<div id="camOverlay">
+  <div class="cam-hdr">
+    <div class="cam-title-txt"><i class="fas fa-camera" style="color:var(--pink)"></i> Capture Item Photos</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="cam-count-badge" id="camCountBadge">0 photos</span>
+      <button class="btn btn-success btn-sm" id="camUsePicsBtn" style="display:none"><i class="fas fa-check"></i> Use Photos</button>
+      <button class="btn btn-outline btn-sm" id="camCloseBtn" style="color:#fff;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08)"><i class="fas fa-times"></i> Close</button>
+    </div>
+  </div>
+  <div class="cam-body">
+    <video id="camVideo" autoplay playsinline></video>
+    <canvas id="camCanvas"></canvas>
+    <div class="cam-ctrl">
+      <button class="cam-side-btn" id="camFlipBtn" title="Flip Camera"><i class="fas fa-sync-alt"></i></button>
+      <button class="cam-shoot" id="camShootBtn" title="Take Photo"><i class="fas fa-camera"></i></button>
+      <button class="cam-side-btn" id="camRetakeBtn" title="Retake"><i class="fas fa-redo"></i></button>
+    </div>
+    <div class="cam-strip" id="camStrip"></div>
+    <div class="cam-preview-area" id="camPreviewArea">
+      <img id="camPreview" alt="Preview">
+      <div class="cam-action-row">
+        <button class="btn btn-success btn-sm" id="camKeepBtn" style="flex:1"><i class="fas fa-check"></i> Keep Photo</button>
+        <button class="btn btn-outline btn-sm" id="camDiscardBtn" style="color:#fff;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08)"><i class="fas fa-trash"></i> Discard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ════════════════════════════════════════
+//  CRYPTO HELPERS — password hashing simulation
+// ════════════════════════════════════════
+function simpleHash(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash;
+  }
+  const salt = 'CT_SALT_2025';
+  return btoa(salt + Math.abs(hash).toString(16) + str.length).replace(/=/g, '');
+}
+function hashPass(pass) { return simpleHash(pass + 'campus_secure_salt_v2'); }
+function verifyPass(plain, hashed) { return hashPass(plain) === hashed; }
+
+// ════════════════════════════════════════
+//  DATABASE — localStorage
+// ════════════════════════════════════════
+const DB = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('ct3_'+k)); }catch(e){ return null; } },
+  set(k,v){ localStorage.setItem('ct3_'+k, JSON.stringify(v)); },
+  del(k){ localStorage.removeItem('ct3_'+k); },
+  arr(k){ return this.get(k) || []; },
+  push(k,v){ const a=this.arr(k); a.push(v); this.set(k,a); return a; }
+};
+
+// ════════════════════════════════════════
+//  GLOBAL STATE
+// ════════════════════════════════════════
+let CU = null;
+let pendingOtp = null;
+let pendingAuthTab = 'login';
+let activeSection = 'dashboard';
+let activeCat = 'all';
+let searchQ = '';
+let currentItem = null;
+let buyTxId = null;
+let buyStep = 1;
+let chatCtx = { uid:'', name:'', item:'' };
+let qrInterval = null;
+let selectedStar = 5;
+let cfVerified = false;
+let homeActiveCat = 'all';
+
+// ════════════════════════════════════════
+//  SEED DATA
+// ════════════════════════════════════════
+function seed(){
+  if(DB.get('seeded4')) return;
+  const users = [
+    { id:'u1',name:'Priya Mehta',email:'priya@college.edu',passHash:hashPass('pass123'),dept:'Computer Science',wallet:2000,trust:180,deals:18,ratings:[5,5,4,5,5],cancels:0 },
+    { id:'u2',name:'Rahul Singh',email:'rahul@college.edu',passHash:hashPass('pass123'),dept:'Electrical Engineering',wallet:1200,trust:135,deals:13,ratings:[4,4,5,4],cancels:1 },
+    { id:'u3',name:'Ananya Gupta',email:'ananya@college.edu',passHash:hashPass('pass123'),dept:'Business Administration',wallet:3000,trust:165,deals:16,ratings:[5,5,5,4,5],cancels:0 }
+  ];
+  DB.set('users', users);
+  const L = [
+    {id:'l1',sid:'u1',sname:'Priya Mehta',title:'Data Structures (Cormen 4th Ed)',cat:'Books',type:'sell',price:280,desc:'4th edition, excellent condition. All chapters highlighted. Perfect for CS students.',img:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80',date:Date.now()-86400000,status:'active'},
+    {id:'l2',sid:'u2',sname:'Rahul Singh',title:'Casio FX-991ES Scientific Calc',cat:'Electronics',type:'sell',price:650,desc:'Used for 1 semester only. Full working condition. Original box included.',img:'https://images.unsplash.com/photo-1588636186985-70adab98bde8?auto=format&fit=crop&w=400&q=80',date:Date.now()-172800000,status:'active'},
+    {id:'l3',sid:'u3',sname:'Ananya Gupta',title:'Hostel Bedsheet & Pillow Set',cat:'Hostel Items',type:'rent',price:180,dur:'semester',desc:'Premium cotton set. Clean and fresh. Available for full semester rental.',img:'https://images.unsplash.com/photo-1536242371905-2b4bcfea22b4?auto=format&fit=crop&w=400&q=80',date:Date.now()-259200000,status:'active'},
+    {id:'l4',sid:'u1',sname:'Priya Mehta',title:'Python Crash Course Book',cat:'Books',type:'free',price:0,desc:'Giving away completely free! No longer needed. Pick up from hostel block A.',img:'https://images.unsplash.com/photo-1526379879527-8559ecfcaec0?auto=format&fit=crop&w=400&q=80',date:Date.now()-43200000,status:'active'},
+    {id:'l5',sid:'u2',sname:'Rahul Singh',title:'Pro Cricket Equipment Kit',cat:'Sports',type:'rent',price:80,dur:'1 month',desc:'Includes bat, pads, and gloves. Perfect for weekend matches.',img:'https://images.unsplash.com/photo-1593341646782-e0b495cff86d?auto=format&fit=crop&w=400&q=80',date:Date.now()-86400000,status:'active'},
+    {id:'l6',sid:'u3',sname:'Ananya Gupta',title:'Sony WH-1000XM4 Headphones',cat:'Electronics',type:'sell',price:4200,desc:'8 months old, mint condition. Noise cancelling works perfectly. With case.',img:'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=400&q=80',date:Date.now()-3600000,status:'active'},
+    {id:'l7',sid:'u1',sname:'Priya Mehta',title:'Engineering Notes & Geometry Box',cat:'Books',type:'sell',price:120,desc:'Neatly handwritten, full semester coverage. Very organized chapter-wise.',img:'https://images.unsplash.com/photo-1628151532025-b461fcba1f80?auto=format&fit=crop&w=400&q=80',date:Date.now()-7200000,status:'active'},
+    {id:'l8',sid:'u2',sname:'Rahul Singh',title:'White Formal Shirt (Size L)',cat:'Clothes',type:'sell',price:220,desc:'Worn only twice. Ideal for internship interviews. Full-sleeve, premium quality.',img:'https://images.unsplash.com/photo-1598032895397-b9472444bf93?auto=format&fit=crop&w=400&q=80',date:Date.now()-14400000,status:'active'}
+  ];
+  DB.set('listings', L);
+  const N = [
+    {id:'n1',ico:'🎉',title:'Welcome to CampusTrade!',body:'Your account is verified and ready to trade safely.',time:'Just now',read:false},
+    {id:'n2',ico:'💰',title:'Escrow wallet ready',body:'Add funds to start buying items from fellow students.',time:'Just now',read:false},
+    {id:'n3',ico:'🔐',title:'Security tip',body:'Always meet on campus and verify QR before releasing payment.',time:'1d ago',read:false}
+  ];
+  DB.set('notifs', N);
+  DB.set('seeded4', true);
+}
+
+// ════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════
+function $(id){ return document.getElementById(id); }
+function $q(sel){ return document.querySelector(sel); }
+function $qa(sel){ return document.querySelectorAll(sel); }
+
+function toast(msg, type='info'){
+  const icons={ success:'fa-check-circle', error:'fa-times-circle', info:'fa-info-circle', warning:'fa-exclamation-triangle' };
+  const colors={ success:'var(--neon-green)', error:'var(--red)', info:'var(--blue-electric)', warning:'var(--yellow)' };
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas ${icons[type]} t-icon" style="color:${colors[type]}"></i> ${msg}`;
+  $('toastWrap').appendChild(t);
+  setTimeout(()=>{ t.style.animation='toastOut .3s ease forwards'; setTimeout(()=>t.remove(),300); }, 3500);
+}
+
+function openM(id){ $(id).classList.add('show'); }
+function closeM(id){ $(id).classList.remove('show'); }
+
+function timeSince(ms){
+  const s=(Date.now()-ms)/1000;
+  if(s<60) return 'Just now';
+  if(s<3600) return `${Math.floor(s/60)}m ago`;
+  if(s<86400) return `${Math.floor(s/3600)}h ago`;
+  return `${Math.floor(s/86400)}d ago`;
+}
+function genId(){ return Date.now().toString(36)+Math.random().toString(36).substr(2,5); }
+function getUser(id){ return (DB.arr('users')).find(u=>u.id===id)||null; }
+function saveUser(u){ const users=DB.arr('users'); const i=users.findIndex(x=>x.id===u.id); if(i>=0){users[i]=u;DB.set('users',users);} }
+function getAvgRating(u){ if(!u||!u.ratings||!u.ratings.length) return '5.0'; return (u.ratings.reduce((a,b)=>a+b,0)/u.ratings.length).toFixed(1); }
+function getTrustBadge(score){
+  if(score>=150) return `<span class="badge badge-green"><i class="fas fa-shield-alt"></i> High Trust</span>`;
+  if(score>=80)  return `<span class="badge badge-amber"><i class="fas fa-shield-alt"></i> Medium Trust</span>`;
+  return `<span class="badge badge-red"><i class="fas fa-exclamation-triangle"></i> Low Trust</span>`;
+}
+
+function togglePass(inputId, btn){
+  const inp = $(inputId);
+  const icon = btn.querySelector('i');
+  if(inp.type==='password'){ inp.type='text'; icon.className='fas fa-eye-slash'; }
+  else { inp.type='password'; icon.className='fas fa-eye'; }
+}
+
+function checkPassStrength(val, fillId, labelId){
+  const fill = $(fillId); const lbl = $(labelId);
+  if(!fill||!lbl) return;
+  let score = 0;
+  if(val.length>=8) score++; if(val.length>=12) score++; if(/[A-Z]/.test(val)) score++; if(/[0-9]/.test(val)) score++; if(/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [{w:'0%',c:'#ef4444',t:'Too weak'},{w:'20%',c:'#ef4444',t:'Weak'},{w:'40%',c:'#f59e0b',t:'Fair'},{w:'60%',c:'#f59e0b',t:'Good'},{w:'80%',c:'#22c55e',t:'Strong'},{w:'100%',c:'#059669',t:'Very strong'}];
+  const lvl = levels[Math.min(score, 5)];
+  fill.style.width = val ? lvl.w : '0%'; fill.style.background = lvl.c;
+  lbl.textContent = val ? lvl.t : 'Enter a password'; lbl.style.color = val ? lvl.c : 'var(--text3)';
+}
+
+function showFieldError(errId, show){
+  const el = $(errId); if(!el) return;
+  if(show){ el.classList.add('show'); } else { el.classList.remove('show'); }
+}
+
+// ════════════════════════════════════════
+//  HOME SEARCH & FILTER
+// ════════════════════════════════════════
+function heroSearchGo(){
+  const q = ($('heroSearchInput').value||'').trim().toLowerCase();
+  if(!q){ renderHomeDropGrid(); return; }
+  const listings = DB.arr('listings').filter(l=>l.status==='active' && (l.title.toLowerCase().includes(q)||l.cat.toLowerCase().includes(q)));
+  displayHomeGrid(listings);
+}
+
+function homeFilterCat(el, cat){
+  homeActiveCat = cat;
+  $qa('.cat-pill').forEach(p=>p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderHomeDropGrid();
+}
+
+function renderHomeDropGrid(){
+  let listings = DB.arr('listings').filter(l=>l.status==='active');
+  if(homeActiveCat!=='all') listings = listings.filter(l=>l.cat===homeActiveCat);
+  const countEl = $('dropCount');
+  if(countEl) countEl.textContent = `${listings.length} ITEMS IN THE DROP`;
+  displayHomeGrid(listings);
+}
+
+function displayHomeGrid(listings){
+  const grid = $('homeDropGrid');
+  if(!grid) return;
+  if(!listings.length){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🔍</div><h3>No items found</h3><p>Try a different category or search term</p></div>';
+    return;
+  }
+  grid.innerHTML = listings.map(l=>{
+    const priceStr = l.price===0?'FREE':'₹'+l.price+(l.type==='rent'?'/'+l.dur:'');
+    const pClass = l.type==='rent'?'rent':l.price===0?'free':'';
+    const typeClass = l.type==='rent'?'type-rent':l.price===0?'type-free':'type-sell';
+    const typeLabel = l.type==='rent'?'For Rent':l.price===0?'Free':'For Sale';
+    const seller = getUser(l.sid)||{name:l.sname,trust:100,ratings:[]};
+    return `<div class="drop-card" onclick="goToLoginFromHome()">
+      <div class="drop-card-img" style="${l.img?'background-image:url(\''+l.img+'\')':''}">
+        ${l.img?'':(l.emo||'📦')}
+        <div class="cat-tag">${l.cat}</div>
+        <div class="type-tag ${typeClass}">${typeLabel}</div>
+      </div>
+      <div class="drop-card-body">
+        <div class="drop-card-cat">${l.cat}</div>
+        <div class="drop-card-title">${l.title}</div>
+        <div class="drop-card-price ${pClass}">${priceStr}</div>
+        <div class="drop-card-footer">
+          <div class="drop-card-seller">
+            <div class="drop-av">${l.sname[0]}</div>
+            <span class="drop-sname">${l.sname}</span>
+          </div>
+          <span class="drop-stars">★ ${getAvgRating(seller)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function goToLoginFromHome(){
+  toast('Sign in to buy, sell & trade!','info');
+  showPage('pg-login');
+}
+
+// ════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════
+function showPage(id){
+  $qa('.page').forEach(p=>p.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function goSection(id){
+  $qa('.section').forEach(s=>s.classList.remove('active'));
+  $qa('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  const sec=$('sec-'+id); if(sec) sec.classList.add('active');
+  const nav=$q(`.sidebar-item[data-section="${id}"]`); if(nav) nav.classList.add('active');
+  activeSection=id; renderSection(id);
+}
+
+function renderSection(id){
+  if(id==='dashboard') renderDashboard();
+  if(id==='marketplace') renderMarket();
+  if(id==='transactions') renderTx();
+  if(id==='rentals') renderRentals();
+  if(id==='mylistings') renderMyListings();
+  if(id==='profile') renderProfile();
+  if(id==='notifications') renderNotifs();
+}
+
+function homeScrollTo(id){
+  const el=$q('#pg-home #'+id)||$(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ════════════════════════════════════════
+//  AUTH FLOW
+// ════════════════════════════════════════
+function goToSignup(){ showPage('pg-auth'); showAuthPane('signup'); }
+function goToLogin(){ showPage('pg-login'); const liEmail=$('li-email'); if(liEmail) liEmail.value=''; const liPass=$('li-pass'); if(liPass) liPass.value=''; showFieldError('err-li-email',false); showFieldError('err-li-pass',false); }
+
+function showAuthPane(which){
+  $qa('.auth-form-pane').forEach(p=>p.classList.remove('active'));
+  $('tab-to-login').classList.toggle('active', which==='login');
+  $('tab-to-signup').classList.toggle('active', which==='signup');
+  if(which==='login'){ showPage('pg-login'); }
+  else if(which==='signup'){ $('form-signup').classList.add('active'); }
+  else if(which==='otp'){ $('form-otp').classList.add('active'); }
+}
+
+// ════════════════════════════════════════
+//  SIGNUP
+// ════════════════════════════════════════
+function doSignup(){
+  const name = $('su-name').value.trim();
+  const email = $('su-email').value.trim().toLowerCase();
+  const pass = $('su-pass').value;
+  const dept = $('su-dept').value;
+  let valid = true;
+  if(!name){ showFieldError('err-su-name',true); valid=false; } else { showFieldError('err-su-name',false); }
+  if(!email||!email.includes('@')){ showFieldError('err-su-email',true); valid=false; }
+  else if(!email.includes('.edu')&&!email.includes('.ac')&&!email.includes('.college')){ $('err-su-email').textContent='Please use your institutional email (.edu or .ac.in)'; showFieldError('err-su-email',true); valid=false; }
+  else { showFieldError('err-su-email',false); }
+  if(pass.length<8){ $('err-su-pass').textContent='Password must be at least 8 characters'; showFieldError('err-su-pass',true); valid=false; } else { showFieldError('err-su-pass',false); }
+  if(!dept){ showFieldError('err-su-dept',true); valid=false; } else { showFieldError('err-su-dept',false); }
+  if(!valid) return;
+  const users = DB.arr('users');
+  if(users.find(u=>u.email===email)){ toast('An account with this email already exists. Please login.','error'); return; }
+  pendingOtp = { id:genId(), name, email, passHash:hashPass(pass), dept, wallet:500, trust:100, deals:0, ratings:[], cancels:0 };
+  $('otp-sub').textContent=`OTP sent to ${email} (Demo: 123456)`;
+  $qa('.otp-box').forEach(b=>b.value='');
+  $qa('.auth-form-pane').forEach(p=>p.classList.remove('active'));
+  $('form-otp').classList.add('active');
+  toast(`OTP sent to ${email}`,'success');
+}
+
+// ════════════════════════════════════════
+//  OTP
+// ════════════════════════════════════════
+function otpNext(idx){ const val=$(`o${idx}`).value; if(val.length===1&&idx<5) $(`o${idx+1}`).focus(); }
+function getOtp(){ return Array.from($qa('.otp-box')).map(b=>b.value).join(''); }
+
+function doVerifyOtp(){
+  const otp=getOtp();
+  if(otp==='123456'){
+    if(pendingOtp){
+      const users=DB.arr('users'); users.push(pendingOtp); DB.set('users',users);
+      toast('✅ Email verified! Now complete security check.','success');
+      pendingAuthTab='login';
+      pendingOtp._registeredId = pendingOtp.id;
+      DB.set('pendingLogin', pendingOtp.id);
+      pendingOtp=null;
+      showPage('pg-cf'); resetCF();
+    }
+  } else {
+    toast('Invalid OTP. Use 123456 for demo','error');
+    $qa('.otp-box').forEach(b=>b.classList.add('input-error'));
+    setTimeout(()=>$qa('.otp-box').forEach(b=>b.classList.remove('input-error')),1000);
+  }
+}
+
+// ════════════════════════════════════════
+//  LOGIN
+// ════════════════════════════════════════
+function doLogin(){
+  const email = $('li-email').value.trim().toLowerCase();
+  const pass = $('li-pass').value;
+  let valid = true;
+  if(!email){ showFieldError('err-li-email',true); valid=false; } else { showFieldError('err-li-email',false); }
+  if(!pass){ showFieldError('err-li-pass',true); valid=false; } else { showFieldError('err-li-pass',false); }
+  if(!valid) return;
+  const btn = $('loginBtn'); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+  setTimeout(()=>{
+    const users=DB.arr('users');
+    const u = users.find(x=>x.email===email && (verifyPass(pass,x.passHash) || x.pass===pass));
+    btn.disabled=false; btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Sign In Securely';
+    if(!u){ toast('Invalid email or password. Try the demo accounts below.','error'); $('li-pass').classList.add('input-error'); setTimeout(()=>$('li-pass').classList.remove('input-error'),1000); return; }
+    if($('rememberMe')&&$('rememberMe').checked){ DB.set('rememberEmail', email); }
+    loginUser(u);
+  }, 800);
+}
+
+function handleForgotPw(){ const email = $('li-email').value.trim(); if(!email){ toast('Enter your email first to reset password','warning'); return; } toast(`Password reset link sent to ${email} (demo mode)`, 'info'); }
+function demoLogin(email, pass){ $('li-email').value=email; $('li-pass').value=pass; doLogin(); }
+function loginUser(u){ CU=u; DB.set('session',u.id); DB.del('pendingLogin'); toast(`Welcome back, ${u.name}! 🎉`,'success'); initApp(); }
+function doLogout(){ CU=null; DB.del('session'); window.location.href = window.location.pathname; }
+function checkSession(){ const sid=DB.get('session'); if(sid){ const u=getUser(sid); if(u){ CU=u; initApp(); return true; } } return false; }
+
+// ════════════════════════════════════════
+//  APP INIT
+// ════════════════════════════════════════
+function initApp(){ const fresh=getUser(CU.id); if(fresh) CU=fresh; showPage('pg-app'); updateNavUI(); goSection('dashboard'); checkGeo(); }
+function updateNavUI(){ if(!CU) return; $('userAv').textContent=CU.name[0].toUpperCase(); updateNotifBadge(); }
+
+// ════════════════════════════════════════
+//  CLOUDFLARE HUMAN VERIFY
+// ════════════════════════════════════════
+function initCF(){
+  const area=$('cfArea'); if(!area) return;
+  area.addEventListener('click', ()=>{
+    if(cfVerified) return;
+    const cb=$('cfCb'); cb.className='cf-cb spin'; cb.innerHTML='';
+    setTimeout(()=>{
+      cb.className='cf-cb ok'; cb.innerHTML='<i class="fas fa-check" style="color:#000;font-size:11px"></i>';
+      cfVerified=true; toast('✅ Human verification successful!','success');
+      setTimeout(()=>{
+        const pendingId = DB.get('pendingLogin');
+        if(pendingId){ const u = getUser(pendingId); if(u && $('li-email')) $('li-email').value = u.email; DB.del('pendingLogin'); }
+        showPage('pg-login');
+      }, 900);
+    }, 1800);
+  });
+}
+function resetCF(){ const cb=$('cfCb'); if(!cb) return; cb.className='cf-cb'; cb.innerHTML=''; cfVerified=false; }
+
+// ════════════════════════════════════════
+//  GEOFENCE
+// ════════════════════════════════════════
+function checkGeo(){
+  const b=$('geoBanner'), m=$('geoMsg');
+  b.className='geo-bar checking'; m.textContent='Verifying campus location...';
+  if(!navigator.geolocation){ setGeoOk(); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos=>{ const d=haversine(pos.coords.latitude,pos.coords.longitude,28.6139,77.2090); if(d<=10){ setGeoOk(`✅ Within campus — ${d.toFixed(2)}km from center`); } else { b.className='geo-bar fail'; m.textContent=`⚠️ ${d.toFixed(1)}km from campus center — limited access`; } },
+    ()=>setGeoOk('✅ Demo mode — Geofence passed (location denied)')
+  );
+}
+function setGeoOk(msg='✅ Campus location verified'){ $('geoBanner').className='geo-bar ok'; $('geoMsg').textContent=msg; }
+function haversine(a,b,c,d){ const R=6371,dA=(c-a)*Math.PI/180,dB=(d-b)*Math.PI/180; const x=Math.sin(dA/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dB/2)**2; return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
+
+// ════════════════════════════════════════
+//  DASHBOARD
+// ════════════════════════════════════════
+function renderDashboard(){
+  const fresh=getUser(CU.id); if(fresh) CU=fresh;
+  const h=new Date().getHours(); const g=h<12?'Good Morning':h<18?'Good Afternoon':'Good Evening';
+  $('greetingH').textContent=`${g}, ${CU.name.split(' ')[0]} 👋`;
+  $('greetingSub').textContent=`${CU.email} · ${CU.dept}`;
+  $('dashWalletAmt').textContent='₹'+(CU.wallet||0);
+  const t=CU.trust||100;
+  $('dashTrustNum').textContent=t;
+  $('dashTrustFill').style.width=Math.min(100,(t/200)*100)+'%';
+  $('trustBadgeWidget').innerHTML=getTrustBadge(t);
+  const myListings=DB.arr('listings').filter(l=>l.sid===CU.id&&l.status==='active').length;
+  const txs=DB.arr('txs').filter(t=>t.bid===CU.id||t.sid===CU.id);
+  const done=txs.filter(t=>t.status==='completed').length;
+  const rentals=DB.arr('rentals').filter(r=>r.uid===CU.id&&r.status==='active').length;
+  const earned=DB.arr('txs').filter(t=>t.sid===CU.id&&t.status==='completed').reduce((s,t)=>s+t.price,0);
+  $('dashStats').innerHTML=`
+    <div class="stat-card"><div class="sc-icon" style="background:var(--blue-light);border-color:var(--blue-electric)"><i class="fas fa-tags" style="color:var(--blue-electric)"></i></div><div class="sc-num">${myListings}</div><div class="sc-label">My Listings</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--green-light);border-color:var(--green)"><i class="fas fa-handshake" style="color:var(--green)"></i></div><div class="sc-num">${done}</div><div class="sc-label">Completed Deals</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--amber-light);border-color:var(--amber)"><i class="fas fa-calendar-check" style="color:var(--amber)"></i></div><div class="sc-num">${rentals}</div><div class="sc-label">Active Rentals</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--pink-light);border-color:var(--pink)"><i class="fas fa-coins" style="color:var(--pink)"></i></div><div class="sc-num">₹${earned}</div><div class="sc-label">Total Earned</div></div>
+  `;
+  const recent=txs.slice(-4).reverse();
+  if(!recent.length){ $('recentAct').innerHTML='<div class="empty-state"><div class="es-icon">📭</div><h3>No activity yet</h3><p>Post your first listing to get started!</p></div>'; return; }
+  $('recentAct').innerHTML=recent.map(tx=>{
+    const isBuy=tx.bid===CU.id;
+    return `<div class="activity-item">
+      <div class="activity-ico" style="background:${isBuy?'var(--red-light)':'var(--green-light)'};border-color:${isBuy?'var(--red)':'var(--green)'}"><i class="fas fa-${isBuy?'shopping-bag':'tag'}" style="color:${isBuy?'var(--red)':'var(--green)'}"></i></div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--black);text-transform:uppercase;letter-spacing:.2px">${tx.title}</div><div style="font-size:12px;color:var(--text2);margin-top:2px;font-weight:500">${isBuy?'Purchased from '+tx.sname:'Sold to '+tx.bname} · ${timeSince(tx.date)}</div></div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:${isBuy?'var(--red)':'var(--green)'}">${isBuy?'-':'+'}₹${tx.price}</div><span class="badge ${tx.status==='completed'?'badge-green':tx.status==='pending'?'badge-amber':'badge-red'}" style="margin-top:3px">${tx.status}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════
+//  MARKETPLACE
+// ════════════════════════════════════════
+function renderMarket(){
+  let listings=DB.arr('listings').filter(l=>l.status==='active');
+  if(activeCat!=='all') listings=listings.filter(l=>activeCat==='Rental'?l.type==='rent':l.cat===activeCat);
+  if(searchQ) listings=listings.filter(l=>l.title.toLowerCase().includes(searchQ)||l.cat.toLowerCase().includes(searchQ));
+  if(!listings.length){ $('mktGrid').innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🔍</div><h3>No listings found</h3><p>Try a different filter or search term</p></div>'; return; }
+  $('mktGrid').innerHTML=listings.map(l=>listingCardHTML(l)).join('');
+}
+function onSearch(){ searchQ=($('searchBox').value||'').toLowerCase(); renderMarket(); }
+
+function listingCardHTML(l, mine=false){
+  const priceStr=l.price===0?'FREE':'₹'+l.price+(l.type==='rent'?'/'+l.dur:'');
+  const pClass=l.type==='rent'?'rent-price':l.price===0?'free-price':'';
+  const seller=getUser(l.sid)||{name:l.sname,trust:100,ratings:[]};
+  const rating=getAvgRating(seller);
+  const typeBadge=l.type==='rent'?'badge-amber':l.price===0?'badge-green':'badge-blue';
+  const typeLabel=l.type==='rent'?'For Rent':l.price===0?'Free':'For Sale';
+  return `<div class="listing-card" onclick="viewItem('${l.id}')">
+    <div class="lc-img" style="${l.img?'background-image:url(\''+l.img+'\')':''}">${l.img?'':(l.emo||'📦')}<div class="lc-type"><span class="badge ${typeBadge}">${typeLabel}</span></div></div>
+    <div class="lc-body">
+      <div class="lc-title">${l.title}</div>
+      <div class="lc-price ${pClass}">${priceStr}</div>
+      <div class="lc-meta"><span class="badge badge-gray">${l.cat}</span></div>
+      <div class="lc-seller">
+        <div class="lc-av">${l.sname[0]}</div>
+        <span class="lc-sname">${l.sname}</span>
+        <div class="lc-stars">★ ${rating}</div>
+      </div>
+      ${mine?`<button class="btn btn-danger btn-sm w-full" style="margin-top:10px" onclick="event.stopPropagation();removeListing('${l.id}')"><i class="fas fa-trash-alt"></i> Remove</button>`:''}
+    </div>
+  </div>`;
+}
+
+function viewItem(id){
+  const l=DB.arr('listings').find(x=>x.id===id);
+  if(!l){ toast('Item not found','error'); return; }
+  currentItem=l;
+  if (l.img) {
+    $('item-emo').style.backgroundImage = `url('${l.img}')`;
+    $('item-emo').textContent = '';
+  } else {
+    $('item-emo').style.backgroundImage = '';
+    $('item-emo').textContent = l.emo || '📦';
+  }
+  $('item-title').textContent=l.title;
+  const priceStr=l.price===0?'FREE':'₹'+l.price+(l.type==='rent'?'/'+l.dur:'');
+  $('item-price').textContent=priceStr;
+  $('item-price').style.color=l.type==='rent'?'var(--blue-electric)':l.price===0?'var(--green)':'var(--black)';
+  const typeBadge=l.type==='rent'?'badge-amber':l.price===0?'badge-green':'badge-blue';
+  const typeLabel=l.type==='rent'?'For Rent':l.price===0?'Free':'For Sale';
+  $('item-tags').innerHTML=`<span class="badge ${typeBadge}">${typeLabel}</span><span class="badge badge-gray">${l.cat}</span>`;
+  $('item-desc').textContent=l.desc;
+  const seller=getUser(l.sid)||{name:l.sname,trust:100,ratings:[]};
+  $('item-seller-av').textContent=seller.name[0];
+  $('item-seller-name').textContent=seller.name;
+  $('item-seller-score').innerHTML=`Trust: ${seller.trust||100} &nbsp;|&nbsp; ★ ${getAvgRating(seller)} &nbsp;|&nbsp; ${seller.dept||''}`;
+  const isOwn=l.sid===CU.id;
+  if(isOwn){ $('item-actions').innerHTML=`<div style="color:var(--text2);font-size:14px;padding:8px 0;font-weight:600"><i class="fas fa-info-circle" style="color:var(--pink)"></i> This is your listing</div>`; }
+  else if(l.status!=='active'){ $('item-actions').innerHTML=`<span class="badge badge-red" style="font-size:12px;padding:7px 14px"><i class="fas fa-times-circle"></i> No longer available</span>`; }
+  else {
+    const buyLabel=l.type==='rent'?'Rent Now':l.price===0?'Claim Free':'Buy Now';
+    const buyIco=l.type==='rent'?'fa-calendar-check':l.price===0?'fa-gift':'fa-shopping-bag';
+    $('item-actions').innerHTML=`
+      <button class="btn btn-pink" style="flex:1" onclick="closeM('mo-item');startBuy('${l.id}')"><i class="fas ${buyIco}"></i> ${buyLabel}</button>
+      <button class="btn btn-outline btn-icon" title="Chat with seller" onclick="event.stopPropagation();openChat('${l.sid}','${l.sname}','${l.title}')"><i class="fas fa-comment-dots"></i></button>
+    `;
+  }
+  openM('mo-item');
+}
+
+function removeListing(id){
+  if(!confirm('Remove this listing?')) return;
+  const listings=DB.arr('listings'); const i=listings.findIndex(l=>l.id===id);
+  if(i>=0){ listings[i].status='removed'; DB.set('listings',listings); }
+  toast('Listing removed','success'); 
+  renderMyListings();
+  renderMarket();
+  const modal = $('mo-item');
+  if(modal && modal.classList.contains('show')) closeM('mo-item');
+}
+
+// ════════════════════════════════════════
+//  POST LISTING
+// ════════════════════════════════════════
+function openPost(){
+  $('p-title').value=''; $('p-price').value=''; $('p-desc').value=''; $('p-emoji').value='';
+  $('p-cat').value='Books'; $('p-type').value='sell'; $('p-dur-wrap').style.display='none';
+  openM('mo-post');
+}
+
+function postListing(){
+  const title=$('p-title').value.trim(); const cat=$('p-cat').value; const type=$('p-type').value;
+  const price=parseFloat($('p-price').value)||0; const dur=$('p-dur').value; const desc=$('p-desc').value.trim(); const emo=$('p-emoji').value.trim()||'📦';
+  if(!title){ toast('Enter an item title','error'); return; }
+  if(!desc){ toast('Enter a description','error'); return; }
+  const l={ id:genId(), sid:CU.id, sname:CU.name, title, cat, type, price, dur:type==='rent'?dur:null, desc, emo, img:(capturedPhotos&&capturedPhotos.length)?capturedPhotos[0]:'', date:Date.now(), status:'active' };
+  DB.push('listings',l); addNotif('📦','Listing Posted',`"${title}" is now live`);
+  toast('Listing posted! 🎉','success'); closeM('mo-post'); goSection('mylistings');
+}
+
+// ════════════════════════════════════════
+//  BUY / ESCROW / QR
+// ════════════════════════════════════════
+function startBuy(lid){
+  const l=DB.arr('listings').find(x=>x.id===lid);
+  if(!l){ toast('Item not found','error'); return; }
+  currentItem=l; buyTxId=genId(); buyStep=1; renderPayStep(1); openM('mo-pay');
+}
+
+function renderPayStep(step){
+  buyStep=step;
+  const steps=['Pay','Meetup','QR Scan','Done'];
+  $('paySteps').innerHTML=steps.map((s,i)=>{
+    const st=i+1;
+    const cls=st<step?'step-item done':st===step?'step-item active':'step-item';
+    const ico=st<step?'fa-check':['fa-wallet','fa-handshake','fa-qrcode','fa-check-circle'][i];
+    return `<div class="${cls}"><div class="step-dot"><i class="fas ${ico}"></i></div><div class="step-label">${s}</div></div>`;
+  }).join('');
+  const fresh=getUser(CU.id); if(fresh) CU=fresh;
+  const bal=CU.wallet||0; const price=currentItem.price;
+  if(step===1){
+    const canPay=bal>=price||price===0;
+    $('payContent').innerHTML=`
+      <div class="card mb-16" style="text-align:center">
+        <div style="height:120px;border-radius:8px;background:var(--cream2);background-size:cover;background-position:center;${currentItem.img?'background-image:url(\''+currentItem.img+'\')':''};margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:40px;">${currentItem.img?'':(currentItem.emo||'📦')}</div>
+        <div style="font-size:15px;font-weight:800;margin-bottom:5px;color:var(--black);text-transform:uppercase">${currentItem.title}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--pink)">${price===0?'FREE':'₹'+price}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--cream);border:2px solid var(--black);border-radius:12px;margin-bottom:14px;box-shadow:3px 3px 0 var(--black)">
+        <span style="font-size:13px;color:var(--text2);font-weight:600"><i class="fas fa-wallet"></i> Your wallet balance</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:${canPay?'var(--green)':'var(--red)'}">₹${bal}</span>
+      </div>
+      <div style="padding:12px 16px;background:var(--blue-light);border:2px solid var(--blue-electric);border-radius:12px;font-size:13px;color:var(--blue-electric);margin-bottom:18px;font-weight:600">
+        <i class="fas fa-shield-alt"></i> Your payment is held in secure escrow until you confirm receipt via QR scan
+      </div>
+      ${!canPay?`<div style="color:var(--red);font-size:13px;margin-bottom:14px;font-weight:700"><i class="fas fa-exclamation-triangle"></i> Insufficient balance. <span style="color:var(--pink);cursor:pointer;font-weight:800" onclick="closeM('mo-pay');openPayGateway()">Add funds →</span></div>`:''}
+      <button class="btn btn-pink w-full" ${!canPay?'disabled':''} onclick="confirmPayEscrow()"><i class="fas fa-lock"></i> ${price===0?'Claim Item':'Pay ₹'+price+' to Escrow'}</button>
+    `;
+  } else if(step===2){
+    $('payContent').innerHTML=`
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:58px;margin-bottom:14px">🤝</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;font-weight:400;margin-bottom:8px;color:var(--black)">Schedule Campus Meetup</h3>
+        <p style="color:var(--text2);font-size:14px;line-height:1.6;margin-bottom:22px;font-weight:500">Arrange a safe meetup on campus with the seller. Choose a public spot like the library or cafeteria.</p>
+        <div style="background:var(--cream);border:2px solid var(--black);border-radius:12px;padding:14px;text-align:left;margin-bottom:22px;box-shadow:3px 3px 0 var(--black)">
+          <div style="font-size:10px;color:var(--text2);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">Seller</div>
+          <div style="font-size:15px;font-weight:800;color:var(--black)">${currentItem.sname}</div>
+        </div>
+        <button class="btn btn-pink w-full" onclick="confirmMeetup()"><i class="fas fa-calendar-check"></i> Confirm Meetup &amp; Generate QR</button>
+      </div>`;
+  } else if(step===3){
+    $('payContent').innerHTML=`
+      <div style="text-align:center;padding:14px 0">
+        <p style="color:var(--text2);font-size:14px;margin-bottom:14px;font-weight:600">Show this QR code to the seller at the meetup point</p>
+        <div id="qrInPayModal" style="display:flex;justify-content:center;margin-bottom:12px"></div>
+        <div style="font-size:12px;color:var(--red);margin-bottom:18px;font-weight:700"><i class="fas fa-clock"></i> Expires in 10 minutes</div>
+        <button class="btn btn-amber w-full mb-12" onclick="openFullQR()"><i class="fas fa-expand-alt"></i> Open Full QR Code</button>
+        <p style="font-size:12px;color:var(--text2);font-weight:500">Once the seller scans your QR token, payment is automatically released</p>
+      </div>`;
+    setTimeout(()=>{ const txs=DB.arr('txs'); const tx=txs.find(t=>t.id===buyTxId); if(tx) buildQR($('qrInPayModal'),tx.token,140); },100);
+  } else if(step===4){
+    $('payContent').innerHTML=`
+      <div style="text-align:center;padding:22px 0">
+        <div style="font-size:62px;margin-bottom:14px">✅</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;color:var(--green);margin-bottom:7px">Transaction Complete!</h3>
+        <p style="color:var(--text2);font-size:14px;margin-bottom:22px;font-weight:500">Payment of ₹${currentItem.price} released to the seller. Trust scores updated.</p>
+        <button class="btn btn-pink w-full mb-12" onclick="closeM('mo-pay');openRateModal()"><i class="fas fa-star"></i> Rate Your Experience</button>
+        <button class="btn btn-outline w-full" onclick="closeM('mo-pay');goSection('transactions')"><i class="fas fa-receipt"></i> View Transactions</button>
+      </div>`;
+  }
+}
+
+function confirmPayEscrow(){
+  const price=currentItem.price;
+  if(price>0){ const fresh=getUser(CU.id); if(!fresh||fresh.wallet<price){ toast('Insufficient wallet balance','error'); return; } fresh.wallet-=price; saveUser(fresh); CU=fresh; }
+  const tx={ id:buyTxId, bid:CU.id, bname:CU.name, sid:currentItem.sid, sname:currentItem.sname, lid:currentItem.id, title:currentItem.title, price, status:'pending', date:Date.now(), token:btoa(buyTxId+'|'+Date.now()+'|'+genId()) };
+  DB.push('txs',tx); addNotif('🔒','Payment in Escrow',`₹${price} held for "${currentItem.title}"`);
+  toast(`₹${price} secured in escrow`,'success'); renderPayStep(2);
+}
+
+function confirmMeetup(){ renderPayStep(3); toast('Meetup confirmed! Show QR to seller','info'); }
+function openFullQR(){ const txs=DB.arr('txs'); const tx=txs.find(t=>t.id===buyTxId); if(!tx){ toast('Transaction not found','error'); return; } openQRModal(tx,false); }
+
+// ════════════════════════════════════════
+//  QR SYSTEM
+// ════════════════════════════════════════
+function buildQR(container,data,size=200){
+  const canvas=document.createElement('canvas'); canvas.width=size; canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,size,size); ctx.fillStyle='#0a0a0a';
+  let hash=0; for(let i=0;i<data.length;i++) hash=((hash<<5)-hash+data.charCodeAt(i))|0;
+  const cells=25, cs=size/cells;
+  for(let r=0;r<cells;r++){
+    for(let c=0;c<cells;c++){
+      const tl=r<7&&c<7, tr=r<7&&c>=cells-7, bl=r>=cells-7&&c<7;
+      let fill=false;
+      if(tl){ const dr=r,dc=c; if(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4)) fill=true; }
+      else if(tr){ const dr=r,dc=c-(cells-7); if(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4)) fill=true; }
+      else if(bl){ const dr=r-(cells-7),dc=c; if(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4)) fill=true; }
+      else { fill=((hash>>((r*cells+c)%32))&1)===1; }
+      if(fill) ctx.fillRect(c*cs+.5,r*cs+.5,cs-1,cs-1);
+    }
+  }
+  const wrap=document.createElement('div'); wrap.className='qr-wrap'; wrap.appendChild(canvas);
+  container.innerHTML=''; container.appendChild(wrap);
+}
+
+function openQRModal(tx, isSeller=false){
+  clearInterval(qrInterval); buildQR($('qrDisplay'), tx.token, 200);
+  $('qrToken').textContent=tx.token; $('qrScanSection').style.display=isSeller?'block':'none';
+  if(isSeller) { $('qrScanInput').value=''; }
+  let secs=600;
+  function tick(){ const m=Math.floor(secs/60),s=secs%60; const el=$('qrTimerTxt'); if(el) el.textContent=`${m}:${String(s).padStart(2,'0')}`; if(--secs<0) clearInterval(qrInterval); }
+  tick(); qrInterval=setInterval(tick,1000); openM('mo-qr');
+}
+
+function verifyQR(){
+  const input=$('qrScanInput').value.trim(); const txs=DB.arr('txs');
+  const tx=txs.find(t=>t.token===input&&t.sid===CU.id&&t.status==='pending');
+  if(!tx){ toast('Invalid or expired QR token','error'); return; }
+  releaseEscrow(tx); closeM('mo-qr');
+}
+
+function releaseEscrow(tx){
+  const txs=DB.arr('txs'); const i=txs.findIndex(t=>t.id===tx.id); txs[i].status='completed'; DB.set('txs',txs);
+  const seller=getUser(tx.sid); if(seller){ seller.wallet=(seller.wallet||0)+tx.price; seller.deals=(seller.deals||0)+1; seller.trust=Math.min(200,(seller.trust||100)+10); saveUser(seller); }
+  const buyer=getUser(tx.bid); if(buyer){ buyer.deals=(buyer.deals||0)+1; buyer.trust=Math.min(200,(buyer.trust||100)+10); saveUser(buyer); }
+  if(CU.id===tx.sid){ const f=getUser(CU.id); if(f) CU=f; }
+  if(CU.id===tx.bid){ const f=getUser(CU.id); if(f) CU=f; }
+  const listings=DB.arr('listings'); const li=listings.findIndex(l=>l.id===tx.lid);
+  if(li>=0){ listings[li].status='sold'; DB.set('listings',listings); }
+  const item=DB.arr('listings').find(l=>l.id===tx.lid);
+  if(item&&item.type==='rent'){ DB.push('rentals',{ id:genId(), uid:tx.bid, sid:tx.sid, lid:tx.lid, title:tx.title, emo:item.emo||'📦', img:item.img||'', start:Date.now(), dur:item.dur||'1 month', status:'active', price:tx.price }); }
+  addNotif('✅','Payment Released',`₹${tx.price} sent to seller for "${tx.title}"`);
+  toast('Payment released! ✅ Deal complete','success');
+  if(buyStep===3) renderPayStep(4); updateNavUI();
+}
+
+// ════════════════════════════════════════
+//  TRANSACTIONS
+// ════════════════════════════════════════
+function renderTx(){
+  const txs=DB.arr('txs').filter(t=>t.bid===CU.id||t.sid===CU.id).reverse();
+  if(!txs.length){ $('txList').innerHTML='<div class="empty-state"><div class="es-icon">📭</div><h3>No transactions yet</h3><p>Buy or sell items to see your history here</p></div>'; return; }
+  $('txList').innerHTML=txs.map(tx=>{
+    const isBuy=tx.bid===CU.id;
+    const scls=tx.status==='completed'?'badge-green':tx.status==='pending'?'badge-amber':'badge-red';
+    const canShowQR=tx.bid===CU.id&&tx.status==='pending';
+    const canScan=tx.sid===CU.id&&tx.status==='pending';
+    return `<div class="tx-item">
+      <div class="tx-ico" style="background:${isBuy?'var(--red-light)':'var(--green-light)'};border-color:${isBuy?'var(--red)':'var(--green)'}"><i class="fas fa-${isBuy?'shopping-bag':'tag'}" style="color:${isBuy?'var(--red)':'var(--green)'}"></i></div>
+      <div class="tx-info"><h4>${tx.title}</h4><p>${isBuy?'From '+tx.sname:'To '+tx.bname} · ${timeSince(tx.date)}</p><span class="badge ${scls} tx-status-pill">${tx.status}</span></div>
+      <div class="tx-right">
+        <div class="tx-amt" style="color:${isBuy?'var(--red)':'var(--green)'}">${isBuy?'-':'+'}₹${tx.price}</div>
+        ${canShowQR?`<button class="btn btn-amber btn-sm" style="margin-top:5px" onclick="openQRFromTx('${tx.id}',false)"><i class="fas fa-qrcode"></i> Show QR</button>`:''}
+        ${canScan?`<button class="btn btn-success btn-sm" style="margin-top:5px" onclick="openQRFromTx('${tx.id}',true)"><i class="fas fa-camera"></i> Scan QR</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openQRFromTx(txId,isSeller){ const tx=DB.arr('txs').find(t=>t.id===txId); if(!tx){ toast('Transaction not found','error'); return; } currentItem=DB.arr('listings').find(l=>l.id===tx.lid)||{sid:tx.sid}; buyTxId=txId; openQRModal(tx,isSeller); }
+
+// ════════════════════════════════════════
+//  RENTALS
+// ════════════════════════════════════════
+function renderRentals(){
+  const rentals=DB.arr('rentals').filter(r=>r.uid===CU.id);
+  const active=rentals.filter(r=>r.status==='active'); const now=Date.now();
+  let overdue=0; rentals.forEach(r=>{ const ms=r.dur==='semester'?180*86400000:30*86400000; if(r.status==='active'&&(r.start+ms)<now) overdue++; });
+  $('rentActiveN').textContent=active.length; $('rentOverdueN').textContent=overdue; $('rentReturnedN').textContent=rentals.filter(r=>r.status==='returned').length;
+  if(!rentals.length){ $('rentalsList').innerHTML='<div class="empty-state"><div class="es-icon">📅</div><h3>No rentals yet</h3><p>Browse the marketplace for items available to rent</p></div>'; return; }
+  $('rentalsList').innerHTML=rentals.map(r=>{
+    const durMs=r.dur==='semester'?180*86400000:30*86400000; const end=r.start+durMs; const daysLeft=Math.floor((end-now)/86400000);
+    let cls='badge-green', txt=`${daysLeft}d left`;
+    if(r.status==='returned'){ cls='badge-purple'; txt='Returned'; } else if(daysLeft<0){ cls='badge-red'; txt=`${-daysLeft}d overdue`; } else if(daysLeft<7){ cls='badge-amber'; }
+    return `<div class="rental-card">
+      <div class="rental-emo" style="${r.img?'background-image:url(\''+r.img+'\')':''}">${r.img?'':(r.emo||'📦')}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:800;margin-bottom:3px;color:var(--black);text-transform:uppercase;letter-spacing:.2px">${r.title}</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:2px;font-weight:500">Duration: ${r.dur} · Started ${new Date(r.start).toLocaleDateString()}</div>
+        <div style="font-size:12px;color:var(--text2);font-weight:500">Return by: <strong style="color:var(--black)">${new Date(end).toLocaleDateString()}</strong></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <span class="badge ${cls}">${txt}</span>
+        ${r.status==='active'?`<button class="btn btn-outline btn-sm" onclick="returnRental('${r.id}')"><i class="fas fa-undo-alt"></i> Return</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function returnRental(id){ const rentals=DB.arr('rentals'); const i=rentals.findIndex(r=>r.id===id); if(i>=0){ rentals[i].status='returned'; DB.set('rentals',rentals); } toast('Item marked as returned ✅','success'); renderRentals(); }
+
+// ════════════════════════════════════════
+//  MY LISTINGS
+// ════════════════════════════════════════
+function renderMyListings(){ const all=DB.arr('listings').filter(l=>l.sid===CU.id); if(!all.length){ $('myListGrid').innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">📦</div><h3>No listings yet</h3><p>Post your first item to start selling!</p></div>'; return; } $('myListGrid').innerHTML=all.map(l=>listingCardHTML(l,true)).join(''); }
+
+// ════════════════════════════════════════
+//  PROFILE
+// ════════════════════════════════════════
+function renderProfile(){
+  const u=getUser(CU.id)||CU; const trust=u.trust||100;
+  const txs=DB.arr('txs').filter(t=>t.sid===u.id||t.bid===u.id);
+  const done=txs.filter(t=>t.status==='completed').length;
+  const listings=DB.arr('listings').filter(l=>l.sid===u.id).length;
+  $('profileAvBig').textContent=u.name[0].toUpperCase(); $('profileName').textContent=u.name; $('profileEmail').textContent=u.email; $('profileDept').textContent=u.dept;
+  $('profileTrustBadge').innerHTML=getTrustBadge(trust); $('profileTrustNum').textContent=trust; $('profileTrustFill').style.width=Math.min(100,(trust/200)*100)+'%';
+  $('profileStats').innerHTML=`
+    <div class="stat-card"><div class="sc-icon" style="background:var(--blue-light);border-color:var(--blue-electric)"><i class="fas fa-tags" style="color:var(--blue-electric)"></i></div><div class="sc-num">${listings}</div><div class="sc-label">Total Listings</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--green-light);border-color:var(--green)"><i class="fas fa-check" style="color:var(--green)"></i></div><div class="sc-num">${done}</div><div class="sc-label">Completed Deals</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--amber-light);border-color:var(--amber)"><i class="fas fa-star" style="color:var(--amber)"></i></div><div class="sc-num">${getAvgRating(u)}</div><div class="sc-label">Avg Rating</div></div>
+    <div class="stat-card"><div class="sc-icon" style="background:var(--pink-light);border-color:var(--pink)"><i class="fas fa-wallet" style="color:var(--pink)"></i></div><div class="sc-num">₹${u.wallet||0}</div><div class="sc-label">Wallet Balance</div></div>
+  `;
+}
+
+// ════════════════════════════════════════
+//  NOTIFICATIONS
+// ════════════════════════════════════════
+function addNotif(ico,title,body){ const n={ id:genId(), ico, title, body, time:'Just now', read:false }; DB.push('notifs',n); updateNotifBadge(); }
+function updateNotifBadge(){ const n=DB.arr('notifs').filter(x=>!x.read).length; const nb=$('notifCount'), snb=$('sideNotifCount'); if(nb){ nb.textContent=n; nb.style.display=n>0?'flex':'none'; } if(snb){ snb.textContent=n; snb.style.display=n>0?'inline':'none'; } }
+function renderNotifs(){
+  const all=DB.arr('notifs').reverse(); updateNotifBadge();
+  if(!all.length){ $('notifList').innerHTML='<div class="empty-state"><div class="es-icon">🔔</div><h3>No notifications</h3><p>You\'re all caught up!</p></div>'; return; }
+  $('notifList').innerHTML=all.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}" onclick="markNotifRead('${n.id}')">
+      <div class="notif-emo">${n.ico}</div>
+      <div class="notif-body"><h4>${n.title}</h4><p>${n.body}</p></div>
+      <div class="notif-time">${n.time}</div>
+    </div>`).join('');
+}
+function markNotifRead(id){ const n=DB.arr('notifs'); const i=n.findIndex(x=>x.id===id); if(i>=0){ n[i].read=true; DB.set('notifs',n); } renderNotifs(); }
+function clearAllNotifs(){ const n=DB.arr('notifs'); n.forEach(x=>x.read=true); DB.set('notifs',n); renderNotifs(); toast('All notifications cleared','info'); }
+
+// ════════════════════════════════════════
+//  PAYMENT GATEWAY
+// ════════════════════════════════════════
+const BACKEND_URL = 'http://localhost:3000';
+const RAZORPAY_KEY_ID = 'rzp_test_XXXXXXXXXXXXXXX';
+let pgwAmt = 500; let selUpiApp = ''; let selBankEl = null;
+
+async function isBackendOnline(){
+  try { const r = await fetch(BACKEND_URL+'/api/payment/create-order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({amount:0}), signal: AbortSignal.timeout(2000) }); return true; } catch(e) { return false; }
+}
+
+function openWalletModal(){ openPayGateway(); }
+function openPayGateway(){
+  pgwAmt = 500;
+  const pgwCustEl=$('pgwCustomAmt'); if(pgwCustEl) pgwCustEl.value='';
+  const pgwDisp=$('pgwAmtDisplay'); if(pgwDisp) pgwDisp.textContent='₹500';
+  const proc=$('pgwProcessing'); if(proc) proc.style.display='none';
+  const succ=$('pgwSuccess'); if(succ) succ.style.display='none';
+  $qa('#mo-pgw .pgw-pane').forEach(p=>{ p.style.display=''; p.classList.remove('active'); });
+  $qa('#mo-pgw .pgw-tab').forEach(t=>{ t.style.opacity=''; t.classList.remove('active'); });
+  const upiPane=$('pgw-upi'); if(upiPane) upiPane.classList.add('active');
+  const firstTab=$q('#mo-pgw .pgw-tab'); if(firstTab) firstTab.classList.add('active');
+  openM('mo-pgw');
+}
+
+function setPgwAmt(n){ pgwAmt=n; $('pgwAmtDisplay').textContent='₹'+n.toLocaleString('en-IN'); $('pgwCustomAmt').value=''; }
+function pgwAmtChange(){ const v=parseInt($('pgwCustomAmt').value)||0; if(v>0){ pgwAmt=v; $('pgwAmtDisplay').textContent='₹'+v.toLocaleString('en-IN'); } }
+function selUpi(el){ $qa('.upi-app').forEach(a=>a.classList.remove('sel')); el.classList.add('sel'); selUpiApp=el.dataset.app; }
+function selBank(el){ if(selBankEl) selBankEl.classList.remove('sel'); el.classList.add('sel'); selBankEl=el; }
+function fmtCard(el){ let v=el.value.replace(/\D/g,'').substr(0,16); el.value=v.replace(/(\d{4})/g,'$1 ').trim(); const disp=$('cardNumDisplay'); if(!disp) return; const padded=v.padEnd(16,'•'); const masked=padded.substr(0,12).replace(/[^•]/g,'•') + padded.substr(12); disp.textContent=masked.replace(/(....)/g,'$1 ').trim(); }
+function fmtExp(el){ let v=el.value.replace(/\D/g,'').substr(0,4); if(v.length>2) v=v.substr(0,2)+'/'+v.substr(2); el.value=v; $('cardExpDisplay').textContent=v||'MM/YY'; }
+
+async function processPayment(){
+  if(pgwAmt < 1){ toast('Enter a valid amount','error'); return; }
+  $qa('#mo-pgw .pgw-pane').forEach(p=>p.style.display='none');
+  $qa('#mo-pgw .pgw-tab').forEach(t=>t.style.opacity='.4');
+  const proc=$('pgwProcessing'); if(proc) proc.style.display='block';
+  const backendUp = await isBackendOnline();
+  if(!backendUp){ if(proc) proc.style.display='none'; showDemoBanner(); return; }
+  try {
+    const orderRes = await fetch(BACKEND_URL+'/api/payment/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: pgwAmt * 100, currency: 'INR', notes: { user_id: CU.id, user_email: CU.email, user_name: CU.name, purpose: 'CampusTrade wallet top-up' } }) });
+    if(!orderRes.ok){ const err = await orderRes.json(); throw new Error(err.error || 'Order creation failed'); }
+    const order = await orderRes.json(); if(proc) proc.style.display='none';
+    const rzpOptions = { key: order.key || RAZORPAY_KEY_ID, amount: order.amount, currency: order.currency, name: 'CampusTrade', description: `Wallet Top-up — ₹${pgwAmt}`, order_id: order.orderId, prefill: { name: CU.name, email: CU.email }, theme: { color: '#ff00aa' }, modal: { ondismiss: ()=>{ toast('Payment cancelled','warning'); $qa('#mo-pgw .pgw-pane').forEach(p=>p.style.display=''); $qa('#mo-pgw .pgw-tab').forEach(t=>t.style.opacity=''); const upiPane=$('pgw-upi'); if(upiPane) upiPane.classList.add('active'); const firstTab=$q('#mo-pgw .pgw-tab'); if(firstTab) firstTab.classList.add('active'); } }, handler: async (response)=>{ await verifyAndCreditWallet(response, pgwAmt); } };
+    const rzp = new Razorpay(rzpOptions);
+    rzp.on('payment.failed', (response)=>{ toast('Payment failed: '+response.error.description,'error'); $qa('#mo-pgw .pgw-pane').forEach(p=>p.style.display=''); $qa('#mo-pgw .pgw-tab').forEach(t=>t.style.opacity=''); const upiPane=$('pgw-upi'); if(upiPane) upiPane.classList.add('active'); const firstTab=$q('#mo-pgw .pgw-tab'); if(firstTab) firstTab.classList.add('active'); });
+    rzp.open();
+  } catch(err){ if(proc) proc.style.display='none'; toast('Payment error: '+err.message,'error'); $qa('#mo-pgw .pgw-pane').forEach(p=>p.style.display=''); $qa('#mo-pgw .pgw-tab').forEach(t=>t.style.opacity=''); const upiPane=$('pgw-upi'); if(upiPane) upiPane.classList.add('active'); const firstTab=$q('#mo-pgw .pgw-tab'); if(firstTab) firstTab.classList.add('active'); }
+}
+
+async function verifyAndCreditWallet(razorpayResponse, amount){
+  const procEl=$('pgwProcessing'); if(procEl) procEl.style.display='block';
+  try {
+    const verifyRes = await fetch(BACKEND_URL+'/api/payment/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ razorpay_order_id: razorpayResponse.razorpay_order_id, razorpay_payment_id: razorpayResponse.razorpay_payment_id, razorpay_signature: razorpayResponse.razorpay_signature }) });
+    const result = await verifyRes.json(); if(procEl) procEl.style.display='none';
+    if(!verifyRes.ok || !result.success){ toast('⚠️ Payment verification failed. Contact support.','error'); return; }
+    const u = getUser(CU.id)||CU; u.wallet = (u.wallet||0) + amount; saveUser(u); CU = u;
+    const succAmt=$('pgwSuccessAmt'); if(succAmt) succAmt.textContent='₹'+amount.toLocaleString('en-IN');
+    const succTx=$('pgwTxId'); if(succTx) succTx.textContent=razorpayResponse.razorpay_payment_id;
+    const succ=$('pgwSuccess'); if(succ) succ.style.display='block';
+    addNotif('💰','Wallet Topped Up',`₹${amount} added · Payment ID: ${razorpayResponse.razorpay_payment_id}`);
+    toast(`₹${amount} added to wallet! 🎉`,'success');
+    const dw=$('dashWalletAmt'); if(dw) dw.textContent='₹'+u.wallet;
+  } catch(err){ if(procEl) procEl.style.display='none'; toast('Could not verify payment. Please contact support.','error'); }
+}
+
+function showDemoBanner(){
+  const succ=$('pgwSuccess');
+  if(succ){ succ.style.display='block'; succ.innerHTML=`
+    <div style="font-size:40px;margin-bottom:12px">🔌</div>
+    <h3 style="font-size:17px;font-weight:800;color:var(--amber);margin-bottom:8px">Backend Not Running</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">To accept real payments, start the backend server:<br><br><code style="background:var(--cream);padding:6px 10px;border-radius:6px;font-size:12px;display:inline-block;margin-bottom:8px;border:1.5px solid var(--border)">cd "project 1" && npm install && node server.js</code><br>Then add your Razorpay keys to the <strong>.env</strong> file.</p>
+    <div style="background:var(--amber-light);border:2px solid var(--amber);border-radius:10px;padding:14px;text-align:left;margin-bottom:16px;font-size:12px">
+      <div style="font-weight:800;color:var(--amber);margin-bottom:6px"><i class="fas fa-flask"></i> Demo Mode Active</div>
+      <div style="color:var(--text2);font-weight:500">Simulating ₹${pgwAmt} top-up without real money</div>
+    </div>
+    <button class="btn btn-amber w-full" onclick="demoTopUp(${pgwAmt})"><i class="fas fa-flask"></i> Simulate ₹${pgwAmt} Top-up (Demo)</button>
+    <button class="btn btn-outline w-full" style="margin-top:8px" onclick="closeM('mo-pgw')">Cancel</button>
+  `; }
+}
+
+function demoTopUp(amount){
+  const u=getUser(CU.id)||CU; u.wallet=(u.wallet||0)+amount; saveUser(u); CU=u;
+  const succEl=$('pgwSuccess');
+  if(succEl) succEl.innerHTML=`
+    <div style="font-size:50px;margin-bottom:12px">✅</div>
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;color:var(--green);margin-bottom:7px">Demo Top-up Done!</h3>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--pink);margin:10px 0">₹${amount.toLocaleString('en-IN')}</div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:18px;font-weight:600">This was a simulated transaction.<br>Add real Razorpay keys + run server.js for live payments.</p>
+    <button class="btn btn-success w-full" onclick="closeM('mo-pgw')"><i class="fas fa-check"></i> Done</button>
+  `;
+  addNotif('💰','Demo Wallet Top-up','₹'+amount+' (simulated)');
+  toast('₹'+amount+' simulated add! Set up backend for real payments.','info');
+  const dw=$('dashWalletAmt'); if(dw) dw.textContent='₹'+u.wallet;
+}
+
+function setAddAmt(n){ $('addAmt').value=n; }
+function addFunds(){ const amt=parseFloat($('addAmt').value)||0; if(amt<1){ toast('Enter a valid amount','error'); return; } const u=getUser(CU.id)||CU; u.wallet=(u.wallet||0)+amt; saveUser(u); CU=u; $('modalWalletAmt').textContent='₹'+u.wallet; $('dashWalletAmt').textContent='₹'+u.wallet; addNotif('💰','Funds Added','₹'+amt+' added to your wallet'); toast('₹'+amt+' added! 💰','success'); }
+
+// ════════════════════════════════════════
+//  CHAT
+// ════════════════════════════════════════
+function openChat(uid,uname,itemTitle){ chatCtx={ uid, name:uname, item:itemTitle }; $('chatWithName').textContent=uname; $('chatItemLabel').textContent='Re: '+itemTitle; renderChatMsgs(); openM('mo-chat'); }
+function chatKey(){ return [CU.id,chatCtx.uid].sort().join('_')+'_'+(chatCtx.item||'').replace(/\s/g,'_').substr(0,20); }
+function renderChatMsgs(){
+  const key=chatKey(); const msgs=DB.arr('chat_'+key);
+  if(!msgs.length){ DB.push('chat_'+key,{ from:chatCtx.uid, txt:`Hi! Is your listing "${chatCtx.item}" still available?`, ts:Date.now()-120000 }); }
+  const all=DB.arr('chat_'+key);
+  $('chatMsgs').innerHTML=all.map(m=>`<div class="msg ${m.from===CU.id?'sent':'recv'}">${m.txt}<small>${timeSince(m.ts)}</small></div>`).join('');
+  $('chatMsgs').scrollTop=99999;
+}
+function sendChat(){
+  const txt=$('chatInput').value.trim(); if(!txt) return;
+  const key=chatKey(); DB.push('chat_'+key,{ from:CU.id, txt, ts:Date.now() }); $('chatInput').value=''; renderChatMsgs();
+  setTimeout(()=>{ const replies=['Sure! When can we meet?','The item is still available.','I can meet near the library today.','How about tomorrow at 4PM?','Sounds good!','Deal! Let me know your time.']; DB.push('chat_'+key,{ from:chatCtx.uid, txt:replies[Math.floor(Math.random()*replies.length)], ts:Date.now() }); renderChatMsgs(); addNotif('💬','New message from '+chatCtx.name,'Tap to read'); },1500);
+}
+
+// ════════════════════════════════════════
+//  RATINGS
+// ════════════════════════════════════════
+function openRateModal(){ selectedStar=5; updateStars(5); $('ratingComment').value=''; openM('mo-rate'); }
+function setStar(n){ selectedStar=n; updateStars(n); }
+function updateStars(n){ $qa('#starsInput span').forEach((s,i)=>s.classList.toggle('lit',i<n)); }
+function submitRating_fn(){
+  if(currentItem){ const seller=getUser(currentItem.sid); if(seller){ if(!seller.ratings) seller.ratings=[]; seller.ratings.push(selectedStar); seller.trust=Math.min(200,(seller.trust||100)+5); saveUser(seller); } }
+  addNotif('⭐','Rating Submitted','You gave '+selectedStar+' stars');
+  toast(selectedStar+' star rating submitted! ⭐','success'); closeM('mo-rate');
+}
+
+// ════════════════════════════════════════
+//  CAMERA
+// ════════════════════════════════════════
+let camStream = null; let camFacing = 'user'; let capturedPhotos = []; let currentCapture = null; let camTargetField = null;
+async function openCamera(targetField){ camTargetField = targetField||null; const ov=$('camOverlay'); ov.classList.add('open'); await startCam(); }
+async function startCam(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); } try { camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:camFacing, width:{ideal:1280}, height:{ideal:960} }, audio:false }); $('camVideo').srcObject = camStream; $('camPreviewArea').classList.remove('show'); } catch(e){ toast('Camera not available or permission denied','error'); closeCamera(); } }
+function closeCamera(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } $('camOverlay').classList.remove('open'); currentCapture=null; $('camPreviewArea').classList.remove('show'); }
+function shootPhoto(){ const video=$('camVideo'); const canvas=$('camCanvas'); canvas.width=video.videoWidth||640; canvas.height=video.videoHeight||480; canvas.getContext('2d').drawImage(video,0,0); const dataUrl=canvas.toDataURL('image/jpeg',0.85); currentCapture=dataUrl; $('camPreview').src=dataUrl; $('camPreviewArea').classList.add('show'); }
+function keepPhoto(){ if(!currentCapture) return; capturedPhotos.push(currentCapture); renderCamStrip(); $('camPreviewArea').classList.remove('show'); currentCapture=null; $('camCountBadge').textContent=capturedPhotos.length+' photo'+(capturedPhotos.length!==1?'s':''); const useBtn=$('camUsePicsBtn'); useBtn.style.display=capturedPhotos.length>0?'inline-flex':'none'; toast('Photo captured!','success'); }
+function discardPhoto(){ currentCapture=null; $('camPreviewArea').classList.remove('show'); }
+function renderCamStrip(){ $('camStrip').innerHTML=capturedPhotos.map((d,i)=>`<img class="cam-thumb ${i===capturedPhotos.length-1?'sel':''}" src="${d}" onclick="previewCamThumb(${i})">`).join(''); }
+function previewCamThumb(i){ $('camPreview').src=capturedPhotos[i]; $('camPreviewArea').classList.add('show'); $qa('.cam-thumb').forEach((t,j)=>t.classList.toggle('sel',j===i)); }
+function useCapturedPhotos(){ if(capturedPhotos.length===0){ toast('No photos captured yet','error'); return; } if(camTargetField){ const el=$(camTargetField); if(el) el.value='📸'; } closeCamera(); if(!$('mo-post').classList.contains('show')) openPost(); toast(capturedPhotos.length+' photo(s) ready','success'); }
+function initCamera(){ $('camCloseBtn').addEventListener('click',closeCamera); $('camShootBtn').addEventListener('click',shootPhoto); $('camFlipBtn').addEventListener('click',()=>{ camFacing=camFacing==='user'?'environment':'user'; startCam(); }); $('camRetakeBtn').addEventListener('click',()=>{ $('camPreviewArea').classList.remove('show'); currentCapture=null; }); $('camKeepBtn').addEventListener('click',keepPhoto); $('camDiscardBtn').addEventListener('click',discardPhoto); $('camUsePicsBtn').addEventListener('click',useCapturedPhotos); }
+
+// ════════════════════════════════════════
+//  SPLASH
+// ════════════════════════════════════════
+function runSplash(){
+  setTimeout(()=>{
+    const s=$('splash'); s.classList.add('hide'); setTimeout(()=>{ s.style.display='none'; },600);
+    if(!checkSession()){ showPage('pg-home'); renderHomeDropGrid(); }
+  }, 2400);
+}
+
+// ════════════════════════════════════════
+//  EVENT WIRING
+// ════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  seed();
+
+  // HOME NAV
+  const hnL=$('hnLoginBtn'); if(hnL) hnL.addEventListener('click',()=>{ showPage('pg-login'); });
+  const hnS=$('hnSignupBtn'); if(hnS) hnS.addEventListener('click',()=>goToSignup());
+  const hGB=$('heroGetStartedBtn'); if(hGB) hGB.addEventListener('click',()=>goToSignup());
+  const fSB=$('footerSignupBtn'); if(fSB) fSB.addEventListener('click',()=>goToSignup());
+  const fLB=$('footerLoginBtn'); if(fLB) fLB.addEventListener('click',()=>{ showPage('pg-login'); });
+
+  // Hero search on enter
+  const hsi=$('heroSearchInput'); if(hsi) hsi.addEventListener('keydown',e=>{ if(e.key==='Enter') heroSearchGo(); });
+
+  // CF BACK
+  const cfB=$('cfBackBtn'); if(cfB) cfB.addEventListener('click',()=>{ showPage('pg-auth'); showAuthPane('signup'); });
+  initCF();
+
+  // AUTH BACK
+  const authBack=$('authBackBtn'); if(authBack) authBack.addEventListener('click',()=>showPage('pg-home'));
+
+  // AUTH TABS
+  const tabLogin=$('tab-to-login'); if(tabLogin) tabLogin.addEventListener('click',()=>showPage('pg-login'));
+  const tabSignup=$('tab-to-signup'); if(tabSignup) tabSignup.addEventListener('click',()=>showAuthPane('signup'));
+
+  // OTP BACK
+  const otpBack=$('otpBackBtn'); if(otpBack) otpBack.addEventListener('click',()=>showAuthPane('signup'));
+
+  // SIGNUP
+  const signupBtn=$('signupBtn'); if(signupBtn) signupBtn.addEventListener('click',doSignup);
+  const suPass=$('su-pass'); if(suPass) suPass.addEventListener('input',()=>checkPassStrength(suPass.value,'su-pw-fill','su-pw-label'));
+
+  // OTP
+  const otpVerify=$('otpVerifyBtn'); if(otpVerify) otpVerify.addEventListener('click',doVerifyOtp);
+  const resend=$('resendBtn'); if(resend) resend.addEventListener('click',()=>toast('OTP resent! (Demo: 123456)','info'));
+  $qa('.otp-box').forEach((box,i)=>{ box.addEventListener('keydown',(e)=>{ if(e.key==='Backspace'&&!box.value&&i>0) $(`o${i-1}`).focus(); if(e.key==='Enter') doVerifyOtp(); }); });
+
+  // LOGIN
+  const loginBtn=$('loginBtn'); if(loginBtn) loginBtn.addEventListener('click',doLogin);
+  const liPass=$('li-pass'); if(liPass) liPass.addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+  const liEmail=$('li-email'); if(liEmail) liEmail.addEventListener('keydown',e=>{ if(e.key==='Enter') $('li-pass').focus(); });
+  const l2s=$('loginToSignupLink'); if(l2s) l2s.addEventListener('click',()=>goToSignup());
+  const rem=DB.get('rememberEmail'); if(rem&&$('li-email')) $('li-email').value=rem;
+
+  // MODAL CLOSES
+  $qa('[data-close]').forEach(btn=>{ btn.addEventListener('click',()=>closeM(btn.dataset.close)); });
+  $qa('.overlay').forEach(ov=>{ ov.addEventListener('click',e=>{ if(e.target===ov) closeM(ov.id); }); });
+
+  // SIDEBAR
+  $qa('.sidebar-item[data-section]').forEach(item=>{ item.addEventListener('click',()=>goSection(item.dataset.section)); });
+  const logoutBtn=$('logoutBtn'); if(logoutBtn) logoutBtn.addEventListener('click',doLogout);
+
+  // TOP NAV
+  const notifBtn=$('notifNavBtn'); if(notifBtn) notifBtn.addEventListener('click',()=>goSection('notifications'));
+  const walletBtn=$('walletNavBtn'); if(walletBtn) walletBtn.addEventListener('click',openWalletModal);
+  const postNav=$('postNavBtn'); if(postNav) postNav.addEventListener('click',openPost);
+  const userAv=$('userAv'); if(userAv) userAv.addEventListener('click',()=>goSection('profile'));
+
+  // DASHBOARD
+  const dashPost=$('dashPostBtn'); if(dashPost) dashPost.addEventListener('click',openPost);
+  const dashFunds=$('dashAddFundsBtn'); if(dashFunds) dashFunds.addEventListener('click',openPayGateway);
+
+  // MARKETPLACE
+  const mktPost=$('mktPostBtn'); if(mktPost) mktPost.addEventListener('click',openPost);
+  const filterBar=$('filterBar'); if(filterBar) filterBar.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip'); if(!chip) return;
+    $qa('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active');
+    activeCat=chip.dataset.cat; renderMarket();
+  });
+
+  // MY LISTINGS
+  const mlPost=$('myListPostBtn'); if(mlPost) mlPost.addEventListener('click',openPost);
+
+  // POST MODAL
+  const pType=$('p-type'); if(pType) pType.addEventListener('change',()=>{ $('p-dur-wrap').style.display=$('p-type').value==='rent'?'block':'none'; });
+  const postSubmit=$('postSubmitBtn'); if(postSubmit) postSubmit.addEventListener('click',postListing);
+  const camBtn=$('openCamBtn'); if(camBtn) camBtn.addEventListener('click',()=>{ capturedPhotos=[]; openCamera('p-emoji'); });
+
+  // WALLET
+  const af=$('addFundsBtn'); if(af) af.addEventListener('click',addFunds);
+
+  // PAYMENT GATEWAY TABS
+  $qa('#mo-pgw .pgw-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      $qa('#mo-pgw .pgw-tab').forEach(t=>{ t.classList.remove('active'); });
+      $qa('#mo-pgw .pgw-pane').forEach(p=>{ p.classList.remove('active'); p.style.display=''; });
+      tab.classList.add('active'); const pane=$('pgw-'+tab.dataset.pgw); if(pane) pane.classList.add('active');
+    });
+  });
+  const upiPay=$('upiPayBtn'); if(upiPay) upiPay.addEventListener('click',processPayment);
+  const cardPay=$('cardPayBtn'); if(cardPay) cardPay.addEventListener('click',processPayment);
+  const netPay=$('netPayBtn'); if(netPay) netPay.addEventListener('click',processPayment);
+
+  // CAMERA
+  initCamera();
+
+  // QR
+  const qrVerify=$('qrVerifyBtn'); if(qrVerify) qrVerify.addEventListener('click',verifyQR);
+
+  // CHAT
+  const chatSend=$('chatSendBtn'); if(chatSend) chatSend.addEventListener('click',sendChat);
+  const chatInput=$('chatInput'); if(chatInput) chatInput.addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+
+  // RATE
+  const submitRatingEl=$('submitRatingBtn'); if(submitRatingEl) submitRatingEl.addEventListener('click',submitRating_fn);
+
+  // NOTIFS
+  const clearNotif=$('clearNotifBtn'); if(clearNotif) clearNotif.addEventListener('click',clearAllNotifs);
+
+  // GEO
+  const recheckGeo=$('recheckGeoBtn'); if(recheckGeo) recheckGeo.addEventListener('click',checkGeo);
+
+  // ANIMATE LOGIN STATS
+  setInterval(()=>{
+    const tr=$('loginLiveThreats');
+    if(tr){ const v=parseInt(tr.textContent.replace(/,/g,'')); tr.textContent=(v+Math.floor(Math.random()*3)).toLocaleString(); }
+    const es=$('loginLiveEscrows');
+    if(es){ const v=parseInt(es.textContent.replace(/[^\d]/g,'')); if(Math.random()>.7) es.textContent='₹'+(v+Math.floor(Math.random()*5000)).toLocaleString(); }
+  }, 2000);
+
+  // SESSION & SPLASH
+  runSplash();
+});
+</script>
+</body>
+</html>
